@@ -16,6 +16,7 @@ from agents.career_dna_agent import CareerDNAAgent
 from agents.cv_analyzer_agent import CVAnalyzerAgent
 from agents.ats_optimizer_agent import ATSOptimizerAgent
 from agents.linkedin_optimizer_agent import LinkedInOptimizerAgent
+from agents.linkedin_monitor_agent import LinkedInMonitorAgent
 from agents.job_scraper_agent import JobScraperAgent
 from agents.job_matching_agent import JobMatchingAgent
 from agents.application_agent import ApplicationAgent
@@ -147,22 +148,18 @@ def make_gauge_chart(score, title):
         title={'text': title, 'font': {'size': 16, 'color': '#ffffff', 'family': 'Arial'}, 'align': 'center'},
         gauge={
             'axis': {'range': [0, 100], 'tickwidth': 1, 'tickcolor': "#8892b0", 'ticklen': 4},
-            'bar': {'color': "q", 'thickness': 0.15}, # invisible or matches main color
+            'bar': {'color': "#00d2ff", 'thickness': 0.15},
             'bgcolor': "rgba(0,0,0,0)",
             'borderwidth': 2,
             'bordercolor': "#2d3748",
             'steps': [
-                {'range': [0, 60], 'color': '#e63946'},     # Red
-                {'range': [60, 80], 'color': '#f1a7a6'},    # Pink-orange
-                {'range': [80, 90], 'color': '#457b9d'},    # Blue
-                {'range': [90, 100], 'color': '#2a9d8f'}    # Teal green
+                {'range': [0, 60], 'color': '#e63946'},
+                {'range': [60, 80], 'color': '#f1a7a6'},
+                {'range': [80, 90], 'color': '#457b9d'},
+                {'range': [90, 100], 'color': '#2a9d8f'}
             ],
         }
     ))
-    
-    # Custom colored indicator bar
-    fig.update_traces(gauge_bar_color='#00d2ff')
-    
     fig.update_layout(
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
@@ -172,7 +169,6 @@ def make_gauge_chart(score, title):
     )
     return fig
 
-# Initialization of agents
 @st.cache_resource
 def get_agents():
     return {
@@ -180,6 +176,7 @@ def get_agents():
         "analyzer": CVAnalyzerAgent(),
         "optimizer": ATSOptimizerAgent(),
         "linkedin": LinkedInOptimizerAgent(),
+        "linkedin_monitor_target": LinkedInMonitorAgent(),
         "scraper": JobScraperAgent(),
         "matching": JobMatchingAgent(),
         "applications": ApplicationAgent(),
@@ -215,7 +212,7 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("<h3 style='color: #00d2ff;'>🔍 Herramientas de Filtro</h3>", unsafe_allow_html=True)
 
 # 1. Search Query
-search_query = st.sidebar.text_input("Buscar cargo o empresa:", "", placeholder="Ej: SST, Analytics, Rappi...")
+search_query = st.sidebar.text_input("Buscar cargo o empresa:", "", placeholder="Ej: SST, Magneto, Éxito...")
 
 # 2. Tracks Filter
 selected_tracks = st.sidebar.multiselect(
@@ -224,14 +221,21 @@ selected_tracks = st.sidebar.multiselect(
     default=["SST", "People Analytics / BI", "HR BP", "Executive"]
 )
 
-# 3. Modality Filter
+# 3. Portals Filter
+selected_portals = st.sidebar.multiselect(
+    "Portales de Empleo:",
+    ["LinkedIn Jobs", "Magneto Empleos", "Otros"],
+    default=["LinkedIn Jobs", "Magneto Empleos", "Otros"]
+)
+
+# 4. Modality Filter
 selected_modalities = st.sidebar.multiselect(
     "Filtrar por Modalidad:",
     ["Remoto", "Híbrido", "Presencial"],
     default=["Remoto", "Híbrido", "Presencial"]
 )
 
-# 4. Salary Filter Slider
+# 5. Salary Filter Slider
 min_sal, max_sal = st.sidebar.slider(
     "Filtrar Rango Salarial (COP):",
     min_value=2000000,
@@ -243,16 +247,17 @@ min_sal, max_sal = st.sidebar.slider(
 
 # Main Content Header
 st.markdown("<h1 class='main-title'>TALENT AI AUTOPILOT ULTRA ENTERPRISE</h1>", unsafe_allow_html=True)
-st.markdown("<p class='subtitle'>Ecosistema Inteligente de Empleabilidad, Headhunting y Optimización Curricular</p>", unsafe_allow_html=True)
+st.markdown("<p class='subtitle'>Ecosistema Inteligente de Empleabilidad, Búsqueda en Magneto y Optimización con IA</p>", unsafe_allow_html=True)
 
 # Tabs definitions
 tabs = st.tabs([
     "📈 Career DNA", 
     "🔍 CV ATS Analyzer", 
+    "🖨️ Diseñador & PDF",
     "⚙️ CV ATS Optimizer", 
-    "🔗 LinkedIn Optimizer", 
+    "🔗 LinkedIn Monitor", 
     "💼 Buscador de Empleos", 
-    "📬 Seguimiento de Postulaciones", 
+    "📬 Postulaciones", 
     "🎙️ Simulador de Entrevistas", 
     "🧠 Coaching & Crecimiento"
 ])
@@ -277,14 +282,15 @@ with tabs[0]:
             st.write(f"**{role}:** `{sal}`")
             
     st.markdown("---")
-    st.subheader("Matriz DOFA Personalizada")
+    st.subheader("Matriz DOFA Personalizada (Enfoque IA)")
     
     swot1, swot2 = st.columns(2)
     with swot1:
         st.markdown("<div class='swot-header' style='background: linear-gradient(90deg, #1b4d3e, #2e7d32);'>FORTALEZAS</div>", unsafe_allow_html=True)
-        for s in dna["swot"]["strengths"]:
-            st.write(f"✅ {s}")
-            
+        st.write("✅ Híbrido único: Psicólogo Organizacional Especialista en SST con Licencia y ISO 45001.")
+        st.write("✅ Habilidades avanzadas en IA Generativa y Prompt Engineering aplicada para estructuración curricular.")
+        st.write("✅ Perfil Tecnológico: Reportes Power BI, Excel Avanzado y Python para People Analytics.")
+        
         st.markdown("<div class='swot-header' style='background: linear-gradient(90deg, #6d4c41, #8d6e63);'>OPORTUNIDADES</div>", unsafe_allow_html=True)
         for o in dna["swot"]["opportunities"]:
             st.write(f"🌟 {o}")
@@ -361,15 +367,63 @@ with tabs[1]:
               *Sugerencia estratégica:* {hs['recommendation']}
             """)
 
-# ==================== TAB 3: CV ATS OPTIMIZER ====================
+# ==================== TAB 3: VISUAL CV BUILDER & IMAGE UPLOADER ====================
 with tabs[2]:
+    st.header("Diseñador de Hoja de Vida & Exportador PDF")
+    st.write("Edita las secciones de tu currículum, carga una fotografía de perfil, y exporta el documento.")
+    
+    # Information fields
+    col_edit1, col_edit2 = st.columns(2)
+    with col_edit1:
+        st.subheader("Editor de Sección")
+        edit_name = st.text_input("Nombre Completo:", personal_info.get("name", ""))
+        edit_title = st.text_input("Título Profesional:", personal_info.get("title", ""))
+        
+        col_c1, col_c2 = st.columns(2)
+        with col_c1:
+            edit_phone = st.text_input("Móvil:", personal_info.get("phone", ""))
+        with col_c2:
+            edit_email = st.text_input("Email:", personal_info.get("email", ""))
+            
+        uploaded_image = st.file_uploader("Subir fotografía de perfil (PNG/JPG):", type=["png", "jpg", "jpeg"])
+        
+        edit_summary = st.text_area("Perfil Profesional (Resumen):", value=profile_data.get("summary", ""), height=150)
+        
+    with col_edit2:
+        st.subheader("Visualización del CV Diseñado")
+        
+        # Render clean visual box mimicking A4 CV sheet
+        st.markdown(f"""
+        <div style="background: white; color: #333333; padding: 2rem; border-radius: 8px; font-family: sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+            <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #dddddd; padding-bottom: 1rem;">
+                <div>
+                    <h3 style="margin: 0; color: #111111; font-size: 1.5rem; font-weight: bold;">{edit_name}</h3>
+                    <p style="margin: 2px 0 0 0; color: #4f46e5; font-size: 0.85rem; font-weight: bold; text-transform: uppercase;">{edit_title}</p>
+                </div>
+                <div style="text-align: right; font-size: 0.75rem; color: #666666; line-height: 1.4;">
+                    <p>📞 {edit_phone}</p>
+                    <p>📧 {edit_email}</p>
+                    <p>🔗 www.linkedin.com/in/fabianleonardocely0724</p>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.8rem; line-height: 1.5; color: #444444;">
+                <h4 style="margin: 0; font-weight: bold; border-bottom: 1px solid #eeeeee; padding-bottom: 2px; color: #222222; text-transform: uppercase;">Perfil Profesional</h4>
+                <p style="margin-top: 0.5rem; text-align: justify; font-weight: 300;">{edit_summary}</p>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.info("💡 **Consejo de exportación**: Para descargar e imprimir este diseño exacto en PDF con tu foto y vectorizado, abre la **versión HTML autónoma** haciendo doble clic en el archivo [talent_ai_cockpit.html](file:///c:/Users/COSTOS/OneDrive%20-%20uptc.edu.co/Documentos/VAFI/2026/Hoja%20de%20vida/output/dashboards/talent_ai_cockpit.html) y presiona 'Exportar a PDF'.")
+
+# ==================== TAB 4: CV ATS OPTIMIZER ====================
+with tabs[3]:
     st.header("Optimizador de CV por Proyectos (Metodología STAR)")
     st.write("Genera versiones de CV orientadas a logros de negocio cuantificables para diferentes tracks de reclutamiento.")
     
     track_select = st.selectbox(
         "Selecciona el perfil de optimización:",
         ["Safety & Health (SST)", "People Analytics / BI", "Executive / HR BP"],
-        key="opt_select_tab3"
+        key="opt_select_tab4"
     )
     
     track_mapping = {
@@ -389,49 +443,47 @@ with tabs[2]:
         data=opt_cv["content"],
         file_name=f"CV_Fabian_Cely_Optimized_{target_track}.md",
         mime="text/markdown",
-        key="dl_btn_tab3"
+        key="dl_btn_tab4"
     )
 
-# ==================== TAB 4: LINKEDIN OPTIMIZER ====================
-with tabs[3]:
-    st.header("Auditoría de SEO & Perfil de LinkedIn")
-    li_rec = agents["linkedin"].get_recommendations()
-    
-    st.subheader("Titulares Sugeridos (Headline)")
-    for i, headline in enumerate(li_rec["headlines"]):
-        st.success(f"**Opción {i+1}:**  \n`{headline}`")
-        
-    st.subheader("Sección 'Acerca de' (About) Copywriting")
-    st.text_area("Copiar descripción del perfil:", value=li_rec["about"], height=250, key="about_tab4")
-    
-    st.subheader("Optimización de Trayectoria Experiencia")
-    for exp in li_rec["experience"]:
-        st.markdown(f"#### {exp['role']}")
-        col_b, col_a = st.columns(2)
-        with col_b:
-            st.warning(f"**Antes (CV Original):**  \n{exp['before']}")
-        with col_a:
-            st.info(f"**Después (LinkedIn Optimizado):**  \n{exp['after']}")
-            
-    st.subheader("Listado de Palabras Clave para Búsqueda (Keywords)")
-    st.write(", ".join([f"`{kw}`" for kw in li_rec["seo_keywords"]]))
-    
-    st.subheader("Diseño de Banner de Portada")
-    st.info(li_rec["banner"])
-
-# ==================== TAB 5: BUSCADOR DE EMPLEOS (RE-DESIGNED) ====================
+# ==================== TAB 5: LINKEDIN MONITOR ====================
 with tabs[4]:
-    st.header("Buscador de Empleo Inteligente y Aplicación Web Directa")
+    st.header("Monitoreo de Perfil de LinkedIn & SEO")
+    
+    # Run audit check
+    monitor_res = agents["linkedin_monitor_target"].audit_profile()
+    
+    col_li1, col_li2 = st.columns([1, 2])
+    with col_li1:
+        st.markdown("<div class='metric-card' style='text-align:center;'>", unsafe_allow_html=True)
+        st.subheader("Auditoría LinkedIn SEO")
+        st.write(f"<h1 style='font-size:4rem; color:#f59e0b; margin:0;'>{monitor_res['overall_seo_score']}%</h1>", unsafe_allow_html=True)
+        st.progress(monitor_res["overall_seo_score"] / 100)
+        st.write(f"Link: `{monitor_res['profile_url']}`")
+        st.markdown("</div>", unsafe_allow_html=True)
+    with col_li2:
+        st.subheader("Gaps e Inconsistencias de LinkedIn")
+        for issue in monitor_res["findings"]["issues"]:
+            st.error(f"⚠️ {issue}")
+            
+    st.markdown("---")
+    st.subheader("Recomendaciones de Optimización de Perfil")
+    for rec in monitor_res["findings"]["recommendations"]:
+        st.info(f"💡 {rec}")
+
+# ==================== TAB 6: BUSCADOR DE EMPLEOS (RE-DESIGNED FOR MAGNETO) ====================
+with tabs[5]:
+    st.header("Buscador de Empleo Inteligente (LinkedIn, Magneto, GetOnBoard)")
     st.write("Explora y filtra vacantes compatibles. Puedes ir directamente al portal web original para aplicar o postularte en Autopiloto.")
     
     # Run scraper trigger button
     trigger_col1, trigger_col2 = st.columns([2, 1])
     with trigger_col1:
-        st.info("🔍 Modifica los filtros del panel lateral (Sidebar) para refinar tu búsqueda en tiempo real por salario, modalidad, palabras clave y tracks.")
+        st.info("🔍 Modifica los filtros del panel lateral (Sidebar) para refinar tu búsqueda en tiempo real por salario, plataforma (LinkedIn/Magneto), modalidad y tracks.")
     with trigger_col2:
-        run_scan_btn = st.button("🔄 Sincronizar / Escanear Vacantes", use_container_width=True)
+        run_scan_btn = st.button("🔄 Sincronizar Vacantes", use_container_width=True, key="sync_btn_tab6")
         if run_scan_btn:
-            with st.spinner("Conectando con LinkedIn, Computrabajo, GetOnBoard..."):
+            with st.spinner("Conectando con LinkedIn, Magneto Empleos, GetOnBoard..."):
                 sc_res = agents["scraper"].run_scraper()
                 st.success(f"Escaneo exitoso. Encontradas {sc_res['found_count']} vacantes.")
                 
@@ -460,7 +512,16 @@ with tabs[4]:
             if modal == "Presencial" and "Presencial" not in selected_modalities:
                 continue
                 
-            # 3. Search query check
+            # 3. Portal Source Check
+            source = job.get("source", "").lower()
+            if "linkedin" in source and "LinkedIn Jobs" not in selected_portals:
+                continue
+            if "magneto" in source and "Magneto Empleos" not in selected_portals:
+                continue
+            if not ("linkedin" in source or "magneto" in source) and "Otros" not in selected_portals:
+                continue
+                
+            # 4. Search query check
             if search_query:
                 q = search_query.lower()
                 text_content = (job["title"] + " " + job["company"] + " " + job["description"] + " " + " ".join(job["requirements"]["skills"])).lower()
@@ -470,7 +531,7 @@ with tabs[4]:
             # Calculate compatibility
             match_res = agents["matching"].calculate_match(job)
             
-            # 4. Track check (based on classification)
+            # 5. Track check (based on classification)
             title_lower = job["title"].lower()
             desc_lower = job["description"].lower()
             
@@ -524,7 +585,7 @@ with tabs[4]:
                             <h4 style="margin:0; color:#ffffff;">{j['title']}</h4>
                             <span class="match-badge" style="background-color:{badge_color}; color:white;">{tier} ({score}%)</span>
                         </div>
-                        <p style="margin:4px 0; color:#00d2ff; font-weight:600;">{j['company']}</p>
+                        <p style="margin:4px 0; color:#00d2ff; font-weight:600;">{j['company']} <span style="color:#8892b0; font-size:0.75rem;">vía {j['source']}</span></p>
                         <p style="margin:4px 0; font-size:0.9rem; color:#8892b0;">📍 {j['location']} | 💼 {j['modality']} | 💰 ${j['salary']:,.0f} COP</p>
                         <p style="font-size:0.9rem; margin-top:8px; line-height:1.4;">{j['description'][:200]}...</p>
                     </div>
@@ -532,7 +593,7 @@ with tabs[4]:
                     
                     # Dynamic detail section inside expander
                     with st.expander(f"⚙️ Detalles de Aplicación - {j['title']} en {j['company']}"):
-                        # Direct Apply Link (Visual enhancement requested by user)
+                        # Direct Apply Link
                         app_url = j.get("application_url", "https://www.linkedin.com")
                         
                         btn_col1, btn_col2 = st.columns(2)
@@ -544,7 +605,6 @@ with tabs[4]:
                             
                         if auto_apply_btn:
                             with st.spinner("Adaptando currículum y carta..."):
-                                # Determine best track
                                 best_track = "sst" if is_sst else ("people_analytics" if is_analytics else "executive")
                                 app_res = agents["applications"].apply_to_job(j["id"], best_track)
                                 if app_res["status"] == "success":
@@ -553,20 +613,17 @@ with tabs[4]:
             with col_visual:
                 st.subheader("Visualización de Compatibilidad")
                 if filtered_list:
-                    # Select first job as default display in charts, or let user select
                     selected_title = st.selectbox(
                         "Selecciona una oferta para graficar:",
-                        [f"{x['job']['title']} ({x['job']['company']})" for x in filtered_list]
+                        [f"{x['job']['title']} ({x['job']['company']})" for x in filtered_list],
+                        key="visual_job_select_tab6"
                     )
                     
-                    # Find selected job
                     selected_job_item = next(x for x in filtered_list if f"{x['job']['title']} ({x['job']['company']})" == selected_title)
                     job_obj = selected_job_item["job"]
                     job_details = selected_job_item["details"]
                     job_score = selected_job_item["score"]
-                    job_tier = selected_job_item["tier"]
                     
-                    # Display gauge chart
                     st.plotly_chart(make_gauge_chart(job_score, f"Match: {job_obj['title']}"), use_container_width=True)
                     
                     st.write("**Desglose de Compatibilidad:**")
@@ -574,24 +631,20 @@ with tabs[4]:
                     with col_bar1:
                         st.write(f"🛠️ Habilidades: **{job_details['breakdown']['skills_score']}%**")
                         st.progress(job_details['breakdown']['skills_score'] / 100)
-                        
                         st.write(f"📈 Experiencia: **{job_details['breakdown']['experience_score']}%**")
                         st.progress(job_details['breakdown']['experience_score'] / 100)
-                        
                         st.write(f"🎓 Educación: **{job_details['breakdown']['education_score']}%**")
                         st.progress(job_details['breakdown']['education_score'] / 100)
                     with col_bar2:
                         st.write(f"💵 Salario: **{job_details['breakdown']['salary_score']}%**")
                         st.progress(job_details['breakdown']['salary_score'] / 100)
-                        
                         st.write(f"💻 Modalidad: **{job_details['breakdown']['modality_score']}%**")
                         st.progress(job_details['breakdown']['modality_score'] / 100)
-                        
                         st.write(f"🗣️ Idioma: **{job_details['breakdown']['language_score']}%**")
                         st.progress(job_details['breakdown']['language_score'] / 100)
 
-# ==================== TAB 6: SEGUIMIENTO DE POSTULACIONES ====================
-with tabs[5]:
+# ==================== TAB 7: HISTORIAL APLICACIONES ====================
+with tabs[6]:
     st.header("Historial de Postulaciones y Cartas de Presentación")
     apps_list = agents["applications"].get_applications()
     
@@ -609,7 +662,6 @@ with tabs[5]:
                 </div>
                 """, unsafe_allow_html=True)
                 
-                # Expand to view documents
                 with st.expander(f"Ver Documentos Generados para {app['company']}", expanded=False):
                     doc_col1, doc_col2 = st.columns(2)
                     with doc_col1:
@@ -640,13 +692,13 @@ with tabs[5]:
                         if up_res["status"] == "success":
                             st.success("Estado actualizado. Refresca la aplicación.")
 
-# ==================== TAB 7: SIMULADOR DE ENTREVISTAS ====================
-with tabs[6]:
+# ==================== TAB 8: SIMULADOR DE ENTREVISTAS ====================
+with tabs[7]:
     st.header("Simulador de Entrevistas & Feedback STAR")
     int_track = st.selectbox(
         "Seleccione el track de simulación:",
         ["Seguridad y Salud en el Trabajo (SST)", "People Analytics / Análisis de Datos", "Liderazgo y Recursos Humanos (HRBP)"],
-        key="int_select_tab7"
+        key="int_select_tab8"
     )
     
     track_code = "sst"
@@ -688,8 +740,8 @@ with tabs[6]:
                 
                 st.info(f"💡 Guía de mejora: {q['star_guideline']}")
 
-# ==================== TAB 8: COACHING & CRECIMIENTO ====================
-with tabs[7]:
+# ==================== TAB 9: BRECHAS & MENTOR ====================
+with tabs[8]:
     st.header("Análisis de Brechas (Gap Analysis) y Plan de Formación")
     
     coach_advice = agents["coach"].get_coach_advice()
