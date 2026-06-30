@@ -88,5 +88,41 @@
     },
     "source": "Glassdoor",
     "application_url": "https://www.linkedin.com/jobs/search/?keywords=HR%20Analyst%20Globant"
+  },
+  {
+    "id": "JOB_006",
+    "title": "Analista de Selección y Bienestar (IA & Desarrollo)",
+    "company": "Grupo Éxito",
+    "location": "Envigado / Híbrido",
+    "salary": 4000000,
+    "modality": "Híbrido",
+    "language": "Español",
+    "description": "Buscamos un Analista de Selección y Bienestar para integrar tecnologías de Inteligencia Artificial (Prompt Engineering, asistentes GPT) en la selección masiva de personal y el diseño de planes de bienestar corporativos. Apoyo en clima y evaluaciones de desempeño por competencias.",
+    "requirements": {
+      "skills": ["Selección de Personal", "Bienestar Laboral", "Clima Laboral", "Inteligencia Artificial Generativa", "Prompt Engineering"],
+      "experience_years": 2,
+      "education": "Profesional (Psicólogo o afines)",
+      "languages": ["Español"]
+    },
+    "source": "Magneto",
+    "application_url": "https://www.magneto365.com/co/empleos/grupo-exito"
+  },
+  {
+    "id": "JOB_007",
+    "title": "Coordinador de SST y Gestión Ambiental",
+    "company": "Cementos Argos",
+    "location": "Sogamoso / Presencial",
+    "salary": 5500000,
+    "modality": "Presencial",
+    "language": "Español",
+    "description": "Responsable de coordinar el Sistema de Gestión SG-SST bajo Decreto 1072, normatividad ambiental y seguridad industrial en planta cementera. Debe contar con Especialización en SST, licencia vigente, curso de 50 horas y auditoría de la norma ISO 45001. Valorado manejo de reportes Power BI de accidentalidad.",
+    "requirements": {
+      "skills": ["SG-SST", "Decreto 1072", "Auditoría ISO 45001", "COPASST", "Power BI"],
+      "experience_years": 3,
+      "education": "Especialización en SST",
+      "languages": ["Español"]
+    },
+    "source": "Magneto",
+    "application_url": "https://www.magneto365.com/co/empleos/argos"
   }
 ]

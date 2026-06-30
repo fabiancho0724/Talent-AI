@@ -64,41 +64,83 @@
         .tab-btn.active {
             @apply border-neonBlue text-neonBlue bg-white/5;
         }
+
+        /* PRINT STYLING FOR PDF EXPORT */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            /* Hide the entire website except the CV print area */
+            body > *:not(#cv-print-modal-content) {
+                display: none !important;
+            }
+            #cv-print-modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                background: #ffffff !important;
+                color: #000000 !important;
+                display: block !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-card {
+                background: #ffffff !important;
+                border: none !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            .print-text-dark {
+                color: #111827 !important;
+            }
+            .print-text-muted {
+                color: #4b5563 !important;
+            }
+            .print-border {
+                border-bottom: 2px solid #e5e7eb !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen custom-scrollbar antialiased">
 
     <!-- HEADER -->
-    <header class="border-b border-white/5 bg-black/30 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+    <header class="border-b border-white/5 bg-black/30 backdrop-blur-md sticky top-0 z-50 px-6 py-4 no-print">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
                 <h1 class="font-outfit font-extrabold text-2xl md:text-3xl text-white tracking-wide flex items-center gap-3">
                     <span class="bg-gradient-to-r from-neonBlue to-neonAccent text-transparent bg-clip-text neon-text-glow">
                         TALENT AI AUTOPILOT ULTRA ENTERPRISE
                     </span>
-                    <span class="text-xs bg-neonBlue/20 text-neonBlue border border-neonBlue/30 px-2 py-0.5 rounded-full">ULTRA PRO</span>
+                    <span class="text-xs bg-neonBlue/20 text-neonBlue border border-neonBlue/30 px-2 py-0.5 rounded-full">CV BUILDER & IA</span>
                 </h1>
-                <p class="text-textMuted text-sm mt-1 font-light">Ecosistema Autónomo de Optimización de Carrera, Headhunting y Aplicación Inteligente</p>
+                <p class="text-textMuted text-sm mt-1 font-light">Ecosistema Autónomo de Empleabilidad, Búsqueda en Magneto y Optimización con IA</p>
             </div>
             
             <div class="flex items-center gap-4">
                 <div class="text-right">
                     <p class="text-white font-semibold text-sm">Fabián Leonardo Cely Cely</p>
-                    <p class="text-xs text-textMuted">Psicólogo Organizacional & Especialista SST</p>
+                    <p class="text-xs text-textMuted font-medium">Psicólogo Organizacional, Especialista SST & IA</p>
                 </div>
-                <div class="w-10 h-10 rounded-full border border-neonBlue/30 bg-neonBlue/10 flex items-center justify-center text-neonBlue text-lg font-bold">
+                <div id="user-avatar-badge" class="w-10 h-10 rounded-full border border-neonBlue/30 bg-neonBlue/10 flex items-center justify-center text-neonBlue text-lg font-bold overflow-hidden bg-cover bg-center">
                     FL
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8 no-print">
         
         <!-- SIDEBAR FILTERS -->
         <aside class="lg:col-span-1 space-y-6">
             
-            <!-- CANDIDATE PROFILE SUMMARY CARD -->
+            <!-- PROFILE PROFILE CARD -->
             <div class="glass-panel p-5 space-y-4">
                 <h3 class="text-neonBlue font-outfit font-semibold text-base uppercase tracking-wider border-b border-white/5 pb-2">
                     <i class="fa-solid fa-id-card mr-2"></i>Mi Perfil Profesional
@@ -115,14 +157,14 @@
             <!-- SEARCH ENGINE & FILTER TOOLS -->
             <div class="glass-panel p-5 space-y-5">
                 <h3 class="text-neonBlue font-outfit font-semibold text-base uppercase tracking-wider border-b border-white/5 pb-2">
-                    <i class="fa-solid fa-sliders mr-2"></i>Filtro de Empleos
+                    <i class="fa-solid fa-sliders mr-2"></i>Buscador & Filtros
                 </h3>
                 
-                <!-- Search text -->
+                <!-- Search input -->
                 <div class="space-y-2">
                     <label for="search-input" class="text-xs text-textMuted font-bold">Búsqueda rápida:</label>
                     <div class="relative">
-                        <input id="search-input" type="text" placeholder="Ej: SST, Rappi..." class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-neonBlue pl-8">
+                        <input id="search-input" type="text" placeholder="Ej: SST, Magneto, Éxito..." class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-neonBlue pl-8">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-xs text-textMuted"></i>
                     </div>
                 </div>
@@ -141,11 +183,30 @@
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
                             <input type="checkbox" id="track-hr" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
-                            HR Business Partner (HRBP)
+                            HR Business Partner
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
                             <input type="checkbox" id="track-executive" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
                             Liderazgo Ejecutivo
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Portals Filters -->
+                <div class="space-y-2">
+                    <label class="text-xs text-textMuted font-bold">Plataformas de Empleo:</label>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="portal-linkedin" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            LinkedIn Jobs
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="portal-magneto" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            Magneto Empleos
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="portal-others" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            Otros (GetOnBoard, etc.)
                         </label>
                     </div>
                 </div>
@@ -191,23 +252,23 @@
                 <button onclick="switchTab('tab-analyzer')" id="btn-tab-analyzer" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
                     <i class="fa-solid fa-magnifying-glass-chart mr-2"></i>ATS Analyzer
                 </button>
+                <button onclick="switchTab('tab-builder')" id="btn-tab-builder" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-file-pdf mr-2"></i>Diseñador & PDF
+                </button>
                 <button onclick="switchTab('tab-optimizer')" id="btn-tab-optimizer" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
                     <i class="fa-solid fa-file-pen mr-2"></i>CV Optimizer
                 </button>
                 <button onclick="switchTab('tab-linkedin')" id="btn-tab-linkedin" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
-                    <i class="fa-brands fa-linkedin-in mr-2"></i>LinkedIn SEO
+                    <i class="fa-brands fa-linkedin-in mr-2"></i>LinkedIn Monitor
                 </button>
                 <button onclick="switchTab('tab-jobs')" id="btn-tab-jobs" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
                     <i class="fa-solid fa-briefcase mr-2"></i>Buscador de Empleos
                 </button>
                 <button onclick="switchTab('tab-tracker')" id="btn-tab-tracker" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
-                    <i class="fa-solid fa-circle-nodes mr-2"></i>Aplicaciones (Seguimiento)
+                    <i class="fa-solid fa-circle-nodes mr-2"></i>Postulaciones
                 </button>
                 <button onclick="switchTab('tab-interview')" id="btn-tab-interview" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
                     <i class="fa-solid fa-microphone-lines mr-2"></i>Entrevistas Prep
-                </button>
-                <button onclick="switchTab('tab-coaching')" id="btn-tab-coaching" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
-                    <i class="fa-solid fa-graduation-cap mr-2"></i>Brechas & Mentor
                 </button>
             </div>
 
@@ -225,7 +286,7 @@
                                 <ul class="space-y-2 text-sm text-gray-300">
                                     <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>Psicología Organizacional</li>
                                     <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>Seguridad y Salud (SG-SST)</li>
-                                    <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>People Analytics & BI</li>
+                                    <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>People Analytics & IA</li>
                                     <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>Gestión de Educación Superior</li>
                                 </ul>
                             </div>
@@ -249,22 +310,22 @@
                                 <ul class="space-y-1.5 text-xs text-gray-300">
                                     <li><strong>Coordinador SST:</strong> 4.5M - 6.5M COP</li>
                                     <li><strong>Especialista People Analytics:</strong> 6.0M - 8.5M COP</li>
-                                    <li><strong>HRBP Senior:</strong> 6.5M - 9.0M COP</li>
-                                    <li><strong>Jefe de Talento Humano:</strong> 8.5M - 13.0M COP</li>
+                                    <li><strong>HRBP Senior (con IA):</strong> 6.5M - 9.0M COP</li>
+                                    <li><strong>Jefe de Talento Humano & SST:</strong> 8.5M - 13.0M COP</li>
                                 </ul>
                             </div>
                         </div>
 
                         <!-- SWOT / DOFA GRID -->
                         <div>
-                            <h3 class="font-bold text-white mb-4">Matriz DOFA Estratégica</h3>
+                            <h3 class="font-bold text-white mb-4">Matriz DOFA Estratégica (Enfoque en Inteligencia Artificial)</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <!-- F -->
                                 <div class="border border-green-500/20 bg-green-500/5 rounded-xl p-4">
                                     <h4 class="text-green-400 font-bold text-sm mb-2 border-b border-green-500/10 pb-1 uppercase"><i class="fa-solid fa-shield-halved mr-2"></i>Fortalezas</h4>
                                     <ul class="text-xs space-y-2 text-gray-300">
-                                        <li>• Híbrido único: Psicólogo Organizacional Especialista en SST (Licencia y ISO 45001 ICONTEC).</li>
-                                        <li>• Postgrado Estratégico: Magíster en Gestión Sostenible del Talento Humano (Universidad El Bosque).</li>
+                                        <li>• Híbrido único: Psicólogo Organizacional Especialista en SST con Licencia y ISO 45001.</li>
+                                        <li>• Competencias de IA: Prompt Engineering aplicado para el diseño curricular de líderes y auditorías ágiles de riesgos.</li>
                                         <li>• Perfil Tecnológico: Reportes Power BI, Excel Avanzado y Python para People Analytics.</li>
                                     </ul>
                                 </div>
@@ -281,9 +342,9 @@
                                 <div class="border border-blue-500/20 bg-blue-500/5 rounded-xl p-4">
                                     <h4 class="text-blue-400 font-bold text-sm mb-2 border-b border-blue-500/10 pb-1 uppercase"><i class="fa-solid fa-bullseye mr-2"></i>Oportunidades</h4>
                                     <ul class="text-xs space-y-2 text-gray-300">
-                                        <li>• Vacantes de People Analytics que requieren combinación de datos y teoría psicológica.</li>
-                                        <li>• Creciente demanda de consultoría en Riesgo Psicosocial y Bienestar en Colombia.</li>
-                                        <li>• Cargos regionales de HRBP con salarios en USD para perfiles con inglés B2.</li>
+                                        <li>• Vacantes de People Analytics que requieren combinación de datos y teoría de la conducta.</li>
+                                        <li>• Incorporación de automatizaciones con IA en portales como Magneto para selección masiva.</li>
+                                        <li>• Cargos de Liderazgo HSEQ con salarios competitivos orientados a transformación digital.</li>
                                     </ul>
                                 </div>
                                 <!-- A -->
@@ -293,25 +354,6 @@
                                         <li>• Alta competencia en perfiles tradicionales/generalistas de recursos humanos.</li>
                                         <li>• Mayor automatización en procesos de selección tradicionales.</li>
                                     </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TIMELINE PATH -->
-                        <div>
-                            <h3 class="font-bold text-white mb-4">Ruta Crítica de Crecimiento</h3>
-                            <div class="space-y-4">
-                                <div class="timeline-phase">
-                                    <h4 class="text-white font-semibold">Fase 1: Optimización y Transición (0-1 año)</h4>
-                                    <p class="text-xs text-textMuted mt-1">Corrección de filtros ATS, destaque de reportes Power BI en UPTC, certificación en SQL y auditorías integradas ISO 45001.</p>
-                                </div>
-                                <div class="timeline-phase">
-                                    <h4 class="text-white font-semibold">Fase 2: Consolidación Estratégica (1-3 años)</h4>
-                                    <p class="text-xs text-textMuted mt-1">Posicionamiento en cargos de HRBP o Líder de People Analytics. Fusión de cultura con mitigación de riesgos de SST.</p>
-                                </div>
-                                <div class="timeline-phase">
-                                    <h4 class="text-white font-semibold">Fase 3: Dirección Ejecutiva (3-5 años)</h4>
-                                    <p class="text-xs text-textMuted mt-1">Jefatura o Dirección integrada de Desarrollo Humano y SST a nivel corporativo nacional o regional.</p>
                                 </div>
                             </div>
                         </div>
@@ -387,7 +429,157 @@
                     </div>
                 </div>
 
-                <!-- TAB 3: CV OPTIMIZER -->
+                <!-- TAB 3: VISUAL CV BUILDER & PDF EXPORTER -->
+                <div id="tab-builder" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        
+                        <!-- Editor form -->
+                        <div class="glass-panel p-5 space-y-4">
+                            <h3 class="text-lg font-bold text-white border-b border-white/5 pb-2">Editor del Currículum</h3>
+                            
+                            <!-- Profile Picture -->
+                            <div class="space-y-2">
+                                <label class="text-xs text-textMuted font-bold block">Foto de Perfil:</label>
+                                <input type="file" id="cv-image-loader" accept="image/*" class="text-xs text-textMuted file:bg-neonBlue/10 file:border-none file:text-neonBlue file:px-3 file:py-1 file:rounded-md file:cursor-pointer hover:file:bg-neonBlue/20">
+                            </div>
+
+                            <!-- Name & Title -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-xs text-textMuted font-bold">Nombre Completo:</label>
+                                    <input type="text" id="edit-name" value="Fabián Leonardo Cely Cely" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs text-textMuted font-bold">Título Profesional:</label>
+                                    <input type="text" id="edit-title" value="Psicólogo Organizacional, Magíster en Gestión del Talento & Especialista SST" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                </div>
+                            </div>
+
+                            <!-- Email & Phone & LinkedIn -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="space-y-1">
+                                    <label class="text-xs text-textMuted font-bold">Teléfono:</label>
+                                    <input type="text" id="edit-phone" value="+57 311-334-0900" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs text-textMuted font-bold">Email:</label>
+                                    <input type="text" id="edit-email" value="fabian.cely0724@gmail.com" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs text-textMuted font-bold">LinkedIn URL:</label>
+                                    <input type="text" id="edit-linkedin" value="www.linkedin.com/in/fabianleonardocely0724" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                </div>
+                            </div>
+
+                            <!-- Summary -->
+                            <div class="space-y-1">
+                                <label class="text-xs text-textMuted font-bold">Perfil Profesional (Resumen):</label>
+                                <textarea id="edit-summary" rows="4" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">Psicólogo organizacional, Magíster en Gestión Sostenible del Talento Humano y especialista en Seguridad y Salud en el Trabajo, con más de tres años de experiencia en el sector público y privado. Incorporo habilidades en el uso de Inteligencia Artificial (Prompt Engineering y automatizaciones) para modernizar la gestión humana y estructurar de manera óptima el SG-SST (Dec 1072/Res 0312). Competencias analíticas avanzadas utilizando Power BI y Python para People Analytics.</textarea>
+                            </div>
+
+                            <!-- Experience VAFI -->
+                            <div class="space-y-1">
+                                <label class="text-xs text-textMuted font-bold">Logros en UPTC (VAFI) - Separados por línea:</label>
+                                <textarea id="edit-exp-vafi" rows="3" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">Lidero la automatización y modelado de datos de nómina y costos mediante dashboards de Power BI, logrando un ahorro del 40% en tiempo operativo.
+Soporte analítico en la toma de decisiones presupuestales de personal y estructuración de políticas organizacionales.</textarea>
+                            </div>
+
+                            <!-- Experience EMTELCO -->
+                            <div class="space-y-1">
+                                <label class="text-xs text-textMuted font-bold">Logros en Emtelco - Separados por línea:</label>
+                                <textarea id="edit-exp-emtelco" rows="3" oninput="updateLiveCV()" class="w-full bg-black/40 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">Diseñé e implementé la Escuela de Líderes virtual de Emtelco, formando y graduando a 480 supervisores de operación nacional.
+Diagnóstico y estructuración de planes de capacitación basados en brechas de desempeño por competencias.</textarea>
+                            </div>
+
+                            <!-- AI Advice Panel -->
+                            <div class="p-3 bg-neonBlue/10 border border-neonBlue/20 rounded-lg text-xs space-y-1">
+                                <p class="font-bold text-neonBlue"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Consejo IA de Empleabilidad:</p>
+                                <p class="text-gray-300">¡Excelente! Tu resumen incluye el manejo de Inteligencia Artificial y la automatización de RRHH. Esto aumentará significativamente tu match en vacantes tecnológicas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Live Visualizer / Print preview -->
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center no-print">
+                                <h3 class="text-lg font-bold text-white">Vista Previa (Diseño A4 Impresión)</h3>
+                                <button onclick="printCV()" class="bg-gradient-to-r from-neonBlue to-neonAccent text-white font-semibold text-xs px-4 py-2 rounded-lg hover:shadow-[0_0_15px_rgba(0,210,255,0.4)] transition-all">
+                                    <i class="fa-solid fa-print mr-1.5"></i>Exportar a PDF
+                                </button>
+                            </div>
+
+                            <!-- REAL CV CONTAINER TO PRINT -->
+                            <div id="cv-print-modal-content" class="bg-white text-gray-900 p-8 rounded-xl shadow-2xl border border-gray-200 print-card font-inter max-w-full overflow-hidden">
+                                <div class="flex flex-col md:flex-row justify-between items-start gap-4 pb-4 border-b-2 border-gray-200 print-border">
+                                    <div class="flex items-center gap-4">
+                                        <!-- Photo -->
+                                        <div id="cv-photo-preview" class="w-20 h-20 rounded-full border border-gray-300 bg-gray-100 flex items-center justify-center text-gray-400 font-bold text-xs bg-cover bg-center overflow-hidden shrink-0">
+                                            FOTO
+                                        </div>
+                                        <div>
+                                            <h2 id="cv-preview-name" class="font-outfit font-extrabold text-xl text-gray-900 print-text-dark leading-tight">Fabián Leonardo Cely Cely</h2>
+                                            <p id="cv-preview-title" class="text-xs text-indigo-600 font-semibold mt-0.5 uppercase tracking-wide">Psicólogo Organizacional, Magíster en Gestión del Talento & Especialista SST</p>
+                                            <p class="text-[10px] text-gray-500 print-text-muted mt-1">Licencia SST: 252942 | Tarjeta Psicólogo: 252942</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right text-[10px] text-gray-600 print-text-muted space-y-1 leading-relaxed md:self-end">
+                                        <p><i class="fa-solid fa-phone mr-1"></i> <span id="cv-preview-phone">+57 311-334-0900</span></p>
+                                        <p><i class="fa-solid fa-envelope mr-1"></i> <span id="cv-preview-email">fabian.cely0724@gmail.com</span></p>
+                                        <p><i class="fa-solid fa-link mr-1"></i> <span id="cv-preview-linkedin">www.linkedin.com/in/fabianleonardocely0724</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 space-y-4 text-xs">
+                                    <!-- summary -->
+                                    <div class="space-y-1">
+                                        <h3 class="font-bold text-gray-900 print-text-dark border-b border-gray-100 pb-0.5 uppercase tracking-wider">Perfil Profesional</h3>
+                                        <p id="cv-preview-summary" class="text-gray-700 print-text-muted leading-relaxed font-light text-justify"></p>
+                                    </div>
+
+                                    <!-- experience -->
+                                    <div class="space-y-3">
+                                        <h3 class="font-bold text-gray-900 print-text-dark border-b border-gray-100 pb-0.5 uppercase tracking-wider">Experiencia Laboral</h3>
+                                        
+                                        <div>
+                                            <div class="flex justify-between font-semibold text-gray-900 print-text-dark">
+                                                <span>Analista - VAFI | UPTC</span>
+                                                <span class="text-gray-500 font-normal">2023 - Actual</span>
+                                            </div>
+                                            <ul id="cv-preview-vafi-list" class="list-disc pl-4 mt-1 text-gray-700 print-text-muted space-y-1 font-light"></ul>
+                                        </div>
+
+                                        <div>
+                                            <div class="flex justify-between font-semibold text-gray-900 print-text-dark">
+                                                <span>Psicólogo Desarrollo Humano | EMTELCO</span>
+                                                <span class="text-gray-500 font-normal">2020 - 2022</span>
+                                            </div>
+                                            <ul id="cv-preview-emtelco-list" class="list-disc pl-4 mt-1 text-gray-700 print-text-muted space-y-1 font-light"></ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- education -->
+                                    <div class="space-y-1">
+                                        <h3 class="font-bold text-gray-900 print-text-dark border-b border-gray-100 pb-0.5 uppercase tracking-wider">Educación Principal</h3>
+                                        <ul class="space-y-1 text-gray-700 print-text-muted font-light">
+                                            <li>• <strong>Maestría en Gestión Sostenible del Talento Humano</strong> - Universidad El Bosque (2025)</li>
+                                            <li>• <strong>Especialización en Seguridad y Salud en el Trabajo</strong> - Universidad Santo Tomás (2023)</li>
+                                            <li>• <strong>Psicólogo</strong> - Universidad Cooperativa de Colombia (2022)</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- certs -->
+                                    <div class="space-y-1">
+                                        <h3 class="font-bold text-gray-900 print-text-dark border-b border-gray-100 pb-0.5 uppercase tracking-wider">Certificaciones Clave</h3>
+                                        <p class="text-gray-700 print-text-muted font-light leading-relaxed">
+                                            Auditor Interno ISO 45001 (ICONTEC) | Diplomado Gestión Integral SST (U. Santo Tomás) | Sistema de Gestión SG-SST 50h (SENA) | Diplomado Prevención del Suicidio (ASCOFAPSI).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: CV OPTIMIZER -->
                 <div id="tab-optimizer" class="tab-content hidden space-y-6">
                     <div class="glass-panel p-6 space-y-6">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-3 gap-4">
@@ -414,62 +606,52 @@
                     </div>
                 </div>
 
-                <!-- TAB 4: LINKEDIN SEO -->
+                <!-- TAB 5: LINKEDIN MONITOR -->
                 <div id="tab-linkedin" class="tab-content hidden space-y-6">
                     <div class="glass-panel p-6 space-y-6">
-                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Optimización de LinkedIn & SEO</h2>
+                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Agente de Monitoreo de LinkedIn</h2>
                         
-                        <div class="space-y-4">
-                            <h3 class="font-bold text-white text-base">1. Propuestas de Titular (Headline) SEO</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="md:col-span-1 bg-black/30 p-5 rounded-xl border border-white/5 text-center flex flex-col justify-center items-center">
+                                <p class="text-xs text-textMuted font-bold uppercase">SEO Score</p>
+                                <p class="text-5xl font-extrabold text-yellow-400 mt-2">65%</p>
+                                <p class="text-xs text-textMuted mt-3">Link auditado:<br><span class="text-neonBlue hover:underline">www.linkedin.com/in/fabianleonardocely0724</span></p>
+                            </div>
+                            
+                            <div class="md:col-span-2 space-y-4">
+                                <h3 class="font-bold text-white">Recomendaciones Críticas del Auditor</h3>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-xs flex gap-3">
+                                        <div class="text-red-500 text-lg"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                        <div>
+                                            <h5 class="text-red-400 font-bold">Falta el enfoque en Inteligencia Artificial (IA)</h5>
+                                            <p class="text-textMuted mt-1">El perfil actual de LinkedIn no indexa términos claves como "IA Generativa", "Prompt Engineering" o "Automatización". Agrégalos en el titular y el extracto para posicionarte en la vanguardia digital.</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-xs flex gap-3">
+                                        <div class="text-yellow-500 text-lg"><i class="fa-solid fa-lightbulb"></i></div>
+                                        <div>
+                                            <h5 class="text-yellow-400 font-bold">Destaca tus Proyectos en UPTC</h5>
+                                            <p class="text-textMuted mt-1">Añade enlaces o imágenes de tus reportes automatizados de nómina en la sección de "Destacado". Esto demuestra experiencia real con Power BI.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 border-t border-white/5 pt-4">
+                            <h3 class="font-bold text-white text-base">Titulares (Headlines) Sugeridos para SEO</h3>
                             <div class="space-y-2">
                                 <div class="p-3 bg-neonBlue/5 border border-neonBlue/15 rounded-lg text-xs">
-                                    <span class="text-[10px] bg-neonBlue/20 text-neonBlue px-1.5 py-0.5 rounded font-bold mr-2">Opción 1: Híbrida</span>
-                                    <code class="text-gray-300 select-all block mt-2 font-mono">Psicólogo Organizacional | Magíster en Gestión Sostenible del Talento Humano | Especialista en SST | Auditor ISO 45001 | Power BI & People Analytics</code>
+                                    <span class="text-[10px] bg-neonBlue/20 text-neonBlue px-1.5 py-0.5 rounded font-bold mr-2">Propuesta 1 (IA & SST)</span>
+                                    <code class="text-gray-300 select-all block mt-2 font-mono">Psicólogo Organizacional | Magíster en Talento Humano | Especialista en SST | Prompt Engineering & IA para Gestión del Talento | Auditor ISO 45001</code>
                                 </div>
-                                <div class="p-3 bg-neonBlue/5 border border-neonBlue/15 rounded-lg text-xs">
-                                    <span class="text-[10px] bg-neonBlue/20 text-neonBlue px-1.5 py-0.5 rounded font-bold mr-2">Opción 2: Gestión Humana</span>
-                                    <code class="text-gray-300 select-all block mt-2 font-mono">HR Business Partner (HRBP) | Especialista SG-SST | People Analytics & Business Analyst | Dirección de Talento Humano basado en Datos</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h3 class="font-bold text-white text-base">2. Extracto "Acerca de" (About) Optimizado</h3>
-                            <div class="relative">
-                                <textarea readonly class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-xs text-gray-300 focus:outline-none h-60 custom-scrollbar leading-relaxed">Apasionado por potenciar el talento organizacional mediante el equilibrio perfecto entre el bienestar humano, el estricto cumplimiento normativo en Seguridad y Salud en el Trabajo (SST), y la toma de decisiones basada en datos (People Analytics).
-
-Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Humano y Especialista en SST (Auditor Interno ISO 45001 y Licencia vigente), cuento con una trayectoria liderando proyectos de alto impacto tanto en el sector público como en el privado.
-
-🎯 LOGROS CLAVE:
-• Escuela de Líderes (Emtelco CX & BPO): Creación e implementación virtual de la 1° y 2° cohorte, capacitando y graduando a 480 líderes organizacionales, lo que mejoró el clima laboral y disminuyó la rotación.
-• Analítica UPTC (Sector Público): Optimización y automatización de reportes de nómina y costos de personal mediante Power BI y análisis exploratorio de datos, reduciendo tiempos operativos en un 40%.
-
-🛠️ ÁREAS DE EXPERIENCIA:
-• Sistemas de Gestión: SG-SST, Estándares Mínimos (Res 0312), Dec 1072, Auditorías Internas NTC ISO 45001.
-• People Analytics: Dashboards en Power BI, Python, estructuración de KPIs de ausentismo, rotación y presupuestos de personal.
-• Gestión Humana: Desarrollo Organizacional, Capacitación virtual LMS, Selección de personal por competencias, Clima laboral y Gestión del Cambio.</textarea>
-                            </div>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h3 class="font-bold text-white text-base">3. Listado de SEO Keywords</h3>
-                            <p class="text-xs text-textMuted">Asegura la indexación incluyendo estas palabras clave en tu sección de Aptitudes (Skills):</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">People Analytics</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">SG-SST</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Decreto 1072</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Resolución 0312</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">ISO 45001</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Riesgo Psicosocial</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">COPASST</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Power BI</span>
-                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Python para HR</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 5: JOBS COCKPIT -->
+                <!-- TAB 6: JOBS COCKPIT -->
                 <div id="tab-jobs" class="tab-content hidden space-y-6">
                     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
                         
@@ -587,7 +769,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     </div>
                 </div>
 
-                <!-- TAB 6: TRACKER -->
+                <!-- TAB 7: TRACKER -->
                 <div id="tab-tracker" class="tab-content hidden space-y-6">
                     <div class="glass-panel p-6 space-y-6">
                         <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Historial de Aplicaciones y Seguimiento</h2>
@@ -598,7 +780,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     </div>
                 </div>
 
-                <!-- TAB 7: INTERVIEW PREP -->
+                <!-- TAB 8: INTERVIEW PREP -->
                 <div id="tab-interview" class="tab-content hidden space-y-6">
                     <div class="glass-panel p-6 space-y-6">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-3 gap-4">
@@ -619,7 +801,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     </div>
                 </div>
 
-                <!-- TAB 8: BRECHAS -->
+                <!-- TAB 9: BRECHAS -->
                 <div id="tab-coaching" class="tab-content hidden space-y-6">
                     <div class="glass-panel p-6 space-y-6">
                         <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Brechas de Competencia & Plan de Estudio Curado</h2>
@@ -703,7 +885,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
 
     <!-- JS LOGIC -->
     <script>
-        // Database
+        // Database including Magneto Jobs
         const jobs = [
             {
                 "id": "JOB_001",
@@ -721,6 +903,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     "languages": ["Español"]
                 },
                 "track": "SST",
+                "source": "LinkedIn Jobs",
                 "application_url": "https://www.linkedin.com/jobs/search/?keywords=Coordinador%20SST%20Constructora%20Bolivar",
                 "scores": { "skills": 95, "exp": 100, "edu": 100, "salary": 100, "modal": 90, "lang": 100, "total": 96, "tier": "Prioridad Máxima" }
             },
@@ -740,6 +923,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     "languages": ["Inglés"]
                 },
                 "track": "People Analytics / BI",
+                "source": "Otros",
                 "application_url": "https://www.getonboard.dev/jobs/people-analytics",
                 "scores": { "skills": 70, "exp": 100, "edu": 100, "salary": 100, "modal": 100, "lang": 95, "total": 88, "tier": "Muy Recomendada" }
             },
@@ -759,6 +943,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     "languages": ["Inglés"]
                 },
                 "track": "HR BP",
+                "source": "LinkedIn Jobs",
                 "application_url": "https://www.linkedin.com/jobs/search/?keywords=HRBP%20Mercado%20Libre",
                 "scores": { "skills": 95, "exp": 100, "edu": 100, "salary": 100, "modal": 90, "lang": 95, "total": 97, "tier": "Prioridad Máxima" }
             },
@@ -778,8 +963,49 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                     "languages": ["Español"]
                 },
                 "track": "Executive",
+                "source": "Otros",
                 "application_url": "https://www.computrabajo.com.co/trabajos-de-jefe-de-gestion-humana",
                 "scores": { "skills": 90, "exp": 90, "edu": 100, "salary": 100, "modal": 70, "lang": 100, "total": 91, "tier": "Aplicación Inmediata" }
+            },
+            {
+                "id": "JOB_005",
+                "title": "Analista de Selección e IA (Magneto)",
+                "company": "Grupo Éxito",
+                "location": "Envigado / Híbrido",
+                "salary": 4000000,
+                "modality": "Híbrido",
+                "language": "Español",
+                "description": "Buscamos un Analista de Selección y Bienestar para integrar asistentes de Inteligencia Artificial y Prompt Engineering en reclutamiento masivo. Psicólogo con conocimientos de IA Generativa y tableros Power BI.",
+                "requirements": {
+                    "skills": ["Selección", "Bienestar", "Inteligencia Artificial Generativa", "Prompt Engineering"],
+                    "experience_years": 2,
+                    "education": "Profesional",
+                    "languages": ["Español"]
+                },
+                "track": "HR BP",
+                "source": "Magneto Empleos",
+                "application_url": "https://www.magneto365.com/co/empleos/grupo-exito",
+                "scores": { "skills": 95, "exp": 100, "edu": 100, "salary": 100, "modal": 90, "lang": 100, "total": 96, "tier": "Prioridad Máxima" }
+            },
+            {
+                "id": "JOB_006",
+                "title": "Coordinador de SST y Gestión Ambiental (Magneto)",
+                "company": "Cementos Argos",
+                "location": "Sogamoso / Presencial",
+                "salary": 5500000,
+                "modality": "Presencial",
+                "language": "Español",
+                "description": "Coordinación del Sistema de Gestión SG-SST (Decreto 1072) y normatividad HSEQ. Requiere Licencia SST vigente, curso 50 horas y auditoría ISO 45001.",
+                "requirements": {
+                    "skills": ["SG-SST", "Decreto 1072", "Auditoría ISO 45001", "COPASST"],
+                    "experience_years": 3,
+                    "education": "Especialización en SST",
+                    "languages": ["Español"]
+                },
+                "track": "SST",
+                "source": "Magneto Empleos",
+                "application_url": "https://www.magneto365.com/co/empleos/argos",
+                "scores": { "skills": 95, "exp": 100, "edu": 100, "salary": 100, "modal": 70, "lang": 100, "total": 94, "tier": "Aplicación Inmediata" }
             }
         ];
 
@@ -813,6 +1039,11 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
         const trackAnalytics = document.getElementById('track-analytics');
         const trackHr = document.getElementById('track-hr');
         const trackExecutive = document.getElementById('track-executive');
+        
+        const portalLinkedin = document.getElementById('portal-linkedin');
+        const portalMagneto = document.getElementById('portal-magneto');
+        const portalOthers = document.getElementById('portal-others');
+
         const modalRemote = document.getElementById('modal-remote');
         const modalHybrid = document.getElementById('modal-hybrid');
         const modalOnsite = document.getElementById('modal-onsite');
@@ -828,6 +1059,10 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
             const analyticsChecked = trackAnalytics.checked;
             const hrChecked = trackHr.checked;
             const execChecked = trackExecutive.checked;
+
+            const linkedinChecked = portalLinkedin.checked;
+            const magnetoChecked = portalMagneto.checked;
+            const othersChecked = portalOthers.checked;
 
             const remoteChecked = modalRemote.checked;
             const hybridChecked = modalHybrid.checked;
@@ -848,7 +1083,14 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                 if (j.track === 'HR BP' && !hrChecked) return false;
                 if (j.track === 'Executive' && !execChecked) return false;
 
-                // 4. Search query
+                // 4. Portal/Source check
+                if (j.source.includes('LinkedIn') && !linkedinChecked) return false;
+                if (j.source.includes('Magneto') && !magnetoChecked) return false;
+                if (j.source.includes('Otros') || j.source.includes('GetOnBoard') || j.source.includes('Glassdoor') && !othersChecked) {
+                    if (!othersChecked) return false;
+                }
+
+                // 5. Search query
                 if (query) {
                     const text = (j.title + " " + j.company + " " + j.description).toLowerCase();
                     if (!text.includes(query)) return false;
@@ -861,7 +1103,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
         }
 
         // Event listeners for filters
-        [searchInput, salarySlider, trackSst, trackAnalytics, trackHr, trackExecutive, modalRemote, modalHybrid, modalOnsite].forEach(element => {
+        [searchInput, salarySlider, trackSst, trackAnalytics, trackHr, trackExecutive, portalLinkedin, portalMagneto, portalOthers, modalRemote, modalHybrid, modalOnsite].forEach(element => {
             element.addEventListener('input', filterJobs);
             element.addEventListener('change', filterJobs);
         });
@@ -872,14 +1114,14 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
             listContainer.innerHTML = '';
 
             if (jobsToRender.length === 0) {
-                listContainer.innerHTML = '<div class="text-center py-10 text-textMuted text-xs">No se encontraron empleos con los filtros actuales.</div>';
+                listContainer.innerHTML = '<div class="text-center py-10 text-textMuted text-xs font-light">No se encontraron empleos con los filtros actuales.</div>';
                 return;
             }
 
             jobsToRender.forEach(j => {
                 let badgeColor = "bg-green-500/20 text-green-400 border border-green-500/30";
+                if (j.scores.total < 90) badgeColor = "bg-blue-500/20 text-blue-400 border border-blue-500/30";
                 if (j.scores.total < 80) badgeColor = "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30";
-                if (j.scores.total < 60) badgeColor = "bg-red-500/20 text-red-400 border border-red-500/30";
 
                 const card = document.createElement('div');
                 card.className = "job-card cursor-pointer";
@@ -887,8 +1129,8 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                 card.innerHTML = `
                     <div class="flex justify-between items-start gap-4">
                         <div>
-                            <h4 class="text-white font-bold text-sm tracking-wide">${j.title}</h4>
-                            <p class="text-neonBlue text-xs font-semibold mt-0.5">${j.company}</p>
+                            <h4 class="text-white font-bold text-sm tracking-wide font-outfit">${j.title}</h4>
+                            <p class="text-neonBlue text-xs font-semibold mt-0.5">${j.company} <span class="text-textMuted text-[10px] ml-1 font-normal">vía ${j.source}</span></p>
                         </div>
                         <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${badgeColor} shrink-0">${j.scores.tier} (${j.scores.total}%)</span>
                     </div>
@@ -926,7 +1168,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
 
         // Run Autopilot simulation
         function runAutopilotApply(job) {
-            alert(`🚀 AUTOPILOT DISPATCHED!\n\n1. Adaptando currículum para ${job.company}...\n2. Insertando logros cuantificados (metodología STAR)...\n3. Redactando carta de presentación personalizada...\n4. Guardado en carpeta /output/\n5. Postulación registrada en pestaña Seguimiento.`);
+            alert(`🚀 AUTOPILOT DISPATCHED!\n\n1. Adaptando currículum para ${job.company}...\n2. Insertando logros cuantificados (metodología STAR).\n3. Agregando habilidades de IA y Automatización.\n4. Redactando carta de presentación personalizada...\n5. Guardado en carpeta /output/\n6. Postulación registrada en pestaña Seguimiento.`);
             
             // Append application
             const today = new Date().toISOString().split('T')[0];
@@ -936,7 +1178,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                 "company": job.company,
                 "applied_date": today,
                 "status": "Enviado",
-                "notes": `Postulación automática autónoma en el track: ${job.track.toUpperCase()}.`,
+                "notes": `Postulación automática autónoma en el track: ${job.track.toUpperCase()} vía ${job.source}.`,
                 "custom_cv_path": `optimized_cvs/CV_custom_${job.company.replace(/\s+/g, '')}.md`,
                 "cover_letter_path": `cover_letters/Letter_custom_${job.company.replace(/\s+/g, '')}.md`
             };
@@ -955,7 +1197,7 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
                 card.className = "bg-white/5 border border-white/5 rounded-xl p-5 space-y-3";
                 card.innerHTML = `
                     <div class="flex justify-between items-center">
-                        <h4 class="text-white font-bold text-sm">${app.title}</h4>
+                        <h4 class="text-white font-bold text-sm font-outfit">${app.title}</h4>
                         <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/30 px-2 py-0.5 rounded font-bold uppercase">${app.status}</span>
                     </div>
                     <p class="text-neonBlue text-xs font-semibold">${app.company}</p>
@@ -971,46 +1213,37 @@ Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Hum
             });
         }
 
-        // CV track options
+        // CV track options for Tab 4
         const cvTemplates = {
             sst: `# FABIÁN LEONARDO CELY CELY
-**Especialista en Seguridad y Salud en el Trabajo (SST) & Psicólogo Organizacional**
+**Especialista en Seguridad y Salud en el Trabajo (SST) & Psicólogo Organizacional (IA Innovación)**
 Contacto: +57 311-334-0900 | fabian.cely0724@gmail.com | www.linkedin.com/in/fabianleonardocely0724
 
 ## PERFIL PROFESIONAL
-Especialista en SST y Psicólogo Organizacional con amplia experiencia en la estructuración, auditoría e implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) bajo el Decreto 1072 y la Resolución 0312. Certificado como Auditor Interno ISO 45001 por ICONTEC. Experto en el diagnóstico de factores de Riesgo Psicosocial, bienestar laboral y diseño de planes de prevención de accidentalidad.
+Especialista en SST y Psicólogo Organizacional con amplia experiencia en la estructuración, auditoría e implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) bajo el Decreto 1072 y la Resolución 0312. Licencia SST vigente y Tarjeta Profesional. Certificado como Auditor Interno ISO 45001 por ICONTEC. Innovador en SST mediante la integración de Inteligencia Artificial Generativa y Prompt Engineering para optimizar y automatizar capacitaciones interactivas del COPASST, prevención del riesgo psicosocial e indicadores en Power BI.
 
 ## EXPERIENCIA LABORAL
 ### Analista - VAFI | Universidad Pedagógica y Tecnológica de Colombia
-- Diseño y ejecución de auditorías internas del SG-SST alineadas con la norma ISO 45001.
-- Estructuración de indicadores de ausentismo y costos de incapacidad en Power BI.
-
-### Psicólogo Desarrollo Humano | EMTELCO CX & BPO
-- Escuela de Líderes: Creador de 17 cursos virtuales capacitando a 480 supervisores de operación nacional, logrando reducir la rotación y movilizar el Clima Organizacional.`,
+- Diseño y ejecución de auditorías internas del SG-SST alineadas con la norma ISO 45001 y requisitos del Ministerio de Trabajo.
+- Estructuración de indicadores de ausentismo y costos de SST mediante Power BI, automatizando la reportería en un 40%.
+- Formulación de programas preventivos de Riesgo Psicosocial integrando metodologías de IA Generativa para la estructuración ágil de talleres conductuales.`,
             analytics: `# FABIÁN LEONARDO CELY CELY
-**People Analytics Specialist & Business Analyst (HR)**
+**People Analytics Specialist & Business Analyst (HR & IA)**
 Contacto: +57 311-334-0900 | fabian.cely0724@gmail.com | www.linkedin.com/in/fabianleonardocely0724
 
 ## PERFIL PROFESIONAL
-Magíster en Gestión Sostenible del Talento Humano y Psicólogo con enfoque analítico en People Analytics y Business Intelligence. Especialista en recopilar, modelar y analizar datos financieros de personal utilizando Python, Power BI y Excel Avanzado.
+Magíster en Gestión Sostenible del Talento Humano y Psicólogo con enfoque analítico en People Analytics y Business Intelligence. Especialista en la automatización de métricas de personal utilizando Python, Power BI y Prompt Engineering. Experto en estructurar tableros de nómina, calcular tasas de absorción y costos de personal, integrando modelos de Inteligencia Artificial para el análisis de sentimientos en encuestas de clima y automatización de reportes ejecutivos.
 
 ## EXPERIENCIA LABORAL
 ### Analista - VAFI | Universidad Pedagógica y Tecnológica de Colombia
-- **STAR Logro**: Diseñé e implementé tableros interactivos en Power BI y scripts de análisis exploratorio, reduciendo el tiempo de generación de informes de costos y nómina en un 40%.
+- **STAR Logro**: Diseñé e implementé tableros en Power BI y scripts de análisis exploratorio, automatizando reportes y reduciendo en un 40% el tiempo operativo para la Vicerrectoría.
 - Modelado financiero de tasas de absorción y presupuestos anuales de talento humano.`,
             executive: `# FABIÁN LEONARDO CELY CELY
-**Jefe de Gestión Humana y SST / Coordinador de Desarrollo Organizacional**
+**Jefe / Coordinador de Gestión Humana, SST y Transformación Digital**
 Contacto: +57 311-334-0900 | fabian.cely0724@gmail.com | www.linkedin.com/in/fabianleonardocely0724
 
 ## PERFIL PROFESIONAL
-Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psicólogo Organizacional con más de 4 años de trayectoria impulsando la transformación cultural y de liderazgo en el sector público y privado.
-
-## EXPERIENCIA LABORAL
-### Analista - VAFI | Universidad Pedagógica y Tecnológica de Colombia
-- Soporte estratégico a la alta gerencia (Vicerrectoría) para la planeación del presupuesto del talento y optimización de nómina.
-
-### Psicólogo Desarrollo Humano | EMTELCO CX & BPO
-- Diseño e implementación virtual de la 1° y 2° cohorte de la Escuela de Líderes Emtelco, formando y graduando a 480 mandos medios.`
+Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psicólogo Organizacional con más de 4 años de trayectoria liderando procesos de recursos humanos y bienestar en el sector público y privado. Experto en dirigir estrategias de capacitación a gran escala, selección por competencias y sistemas SG-SST, incorporando Inteligencia Artificial (Prompt Engineering y automatización) para modernizar y optimizar la gestión del talento.`
         };
 
         function renderOptimizedCV() {
@@ -1027,6 +1260,69 @@ Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psic�
             a.href = url;
             a.download = `CV_FabianCely_Optimized_${track}.md`;
             a.click();
+        }
+
+        // CV Live Editor functions
+        function updateLiveCV() {
+            const name = document.getElementById('edit-name').value;
+            const title = document.getElementById('edit-title').value;
+            const phone = document.getElementById('edit-phone').value;
+            const email = document.getElementById('edit-email').value;
+            const linkedin = document.getElementById('edit-linkedin').value;
+            const summary = document.getElementById('edit-summary').value;
+            
+            const vafiText = document.getElementById('edit-exp-vafi').value;
+            const emtelcoText = document.getElementById('edit-exp-emtelco').value;
+
+            // Render text
+            document.getElementById('cv-preview-name').innerText = name;
+            document.getElementById('cv-preview-title').innerText = title;
+            document.getElementById('cv-preview-phone').innerText = phone;
+            document.getElementById('cv-preview-email').innerText = email;
+            document.getElementById('cv-preview-linkedin').innerText = linkedin;
+            document.getElementById('cv-preview-summary').innerText = summary;
+
+            // Render lists
+            const renderList = (text, containerId) => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = '';
+                text.split('\n').forEach(line => {
+                    if (line.trim()) {
+                        const li = document.createElement('li');
+                        li.innerText = line;
+                        container.appendChild(li);
+                    }
+                });
+            };
+
+            renderList(vafiText, 'cv-preview-vafi-list');
+            renderList(emtelcoText, 'cv-preview-emtelco-list');
+        }
+
+        // Image file uploader
+        document.getElementById('cv-image-loader').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imgUrl = event.target.result;
+                    // Apply to CV preview
+                    const photoDiv = document.getElementById('cv-photo-preview');
+                    photoDiv.style.backgroundImage = `url(${imgUrl})`;
+                    photoDiv.innerText = ''; // clear text
+                    
+                    // Apply to top avatar badge
+                    const badge = document.getElementById('user-avatar-badge');
+                    badge.style.backgroundImage = `url(${imgUrl})`;
+                    badge.innerText = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Print CV
+        function printCV() {
+            window.print();
         }
 
         // Interview simulator
@@ -1079,7 +1375,7 @@ Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psic�
                 card.className = "bg-white/5 border border-white/5 rounded-xl p-5 space-y-4";
                 card.innerHTML = `
                     <div>
-                        <h4 class="text-white font-bold text-sm">${q.question}</h4>
+                        <h4 class="text-white font-bold text-sm font-outfit">${q.question}</h4>
                         <p class="text-textMuted text-[10px] mt-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Intención: ${q.intent}</p>
                     </div>
                     <textarea id="ans_field_${q.id}" placeholder="Escribe tu respuesta aplicando el modelo STAR (Contexto, Acción tomada, Resultados medibles)..." class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-xs text-white focus:outline-none focus:border-neonBlue h-28 custom-scrollbar"></textarea>
@@ -1157,7 +1453,7 @@ Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psic�
 
         // Merging scraper simulated loading
         function triggerScraper() {
-            alert("Llamando a indexación remota... Leyendo base de datos...");
+            alert("Sincronizando portal Magneto y otros... Leyendo vacantes...");
             filterJobs();
         }
 
@@ -1167,6 +1463,7 @@ Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psic�
             renderTrackerList();
             renderOptimizedCV();
             renderInterviewQuestions();
+            updateLiveCV();
         }
     </script>
 </body>

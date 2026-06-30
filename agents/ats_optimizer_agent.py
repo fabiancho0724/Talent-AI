@@ -19,53 +19,53 @@ class ATSOptimizerAgent:
         name = personal.get("name", "Fabián Leonardo Cely Cely")
         email = personal.get("email", "fabian.cely0724@gmail.com")
         phone = personal.get("phone", "+57 311-334-0900")
-        linkedin = personal.get("linkedin", "")
+        linkedin = personal.get("linkedin", "www.linkedin.com/in/fabianleonardocely0724")
         
-        # Optimize title and summary based on target track
+        # Optimize title, summary, and experience based on target track, injecting AI skills
         if "sst" in track_name:
-            title = "Especialista en Seguridad y Salud en el Trabajo (SST) & Psicólogo Organizacional"
-            summary = "Especialista en SST y Psicólogo Organizacional con amplia experiencia en la estructuración, auditoría e implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) bajo el Decreto 1072 y la Resolución 0312. Certificado como Auditor Interno ISO 45001 por ICONTEC. Experto en el diagnóstico de factores de Riesgo Psicosocial, bienestar laboral y diseño de planes de prevención de accidentalidad laboral basándose en analítica de datos (People Analytics)."
+            title = "Especialista en Seguridad y Salud en el Trabajo (SST) & Psicólogo Organizacional (IA Innovación)"
+            summary = "Especialista en SST y Psicólogo Organizacional con amplia experiencia en la estructuración, auditoría e implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) bajo el Decreto 1072 y la Resolución 0312. Licencia SST vigente y Tarjeta Profesional. Certificado como Auditor Interno ISO 45001 por ICONTEC. Innovador en SST mediante la integración de Inteligencia Artificial Generativa y Prompt Engineering para optimizar y automatizar capacitaciones interactivas del COPASST, prevención del riesgo psicosocial e indicadores en Power BI."
             exp_vafi = [
-                "Liderar la formulación de planes de mitigación de riesgo psicosocial e intervenciones organizacionales para la gestión de personal en la UPTC.",
-                "Estructuración de indicadores de ausentismo y costos de incapacidad en tableros de Power BI para sustentar decisiones preventivas de SST ante el Vicerrector Administrativo.",
-                "Diseño y ejecución de auditorías internas del SG-SST alineadas con la norma ISO 45001 y los requisitos normativos del Ministerio de Trabajo en Colombia."
+                "Diseño y ejecución de auditorías internas del SG-SST alineadas con la norma ISO 45001 y requisitos del Ministerio de Trabajo.",
+                "Estructuración de indicadores de ausentismo y costos de SST mediante Power BI, automatizando la reportería en un 40%.",
+                "Formulación de programas preventivos de Riesgo Psicosocial integrando metodologías de IA Generativa para la estructuración ágil de talleres conductuales."
             ]
             exp_emtelco = [
-                "Diseño e implementación del módulo de liderazgo preventivo y bienestar en la Escuela de Líderes Emtelco, capacitando a 480 supervisores a nivel nacional.",
-                "Diagnóstico de necesidades de capacitación en seguridad conductual y salud mental, reduciendo los índices de rotación e insatisfacción laboral mediante programas dirigidos de clima.",
-                "Coordinación de talleres y metodologías lúdico-pedagógicas para la prevención de enfermedades laborales y fortalecimiento del COPASST."
+                "Implementación virtual de la Escuela de Líderes Emtelco (17 cursos), capacitando a 480 supervisores e impactando positivamente en clima y rotación.",
+                "Diagnóstico de necesidades de capacitación en seguridad conductual y bienestar laboral, evaluando factores de riesgo psicosocial.",
+                "Coordinación de talleres y metodologías lúdico-pedagógicas utilizando herramientas de IA para dinamizar el aprendizaje de normas de SST."
             ]
-            keywords = ["SG-SST", "Decreto 1072", "Resolución 0312", "ISO 45001", "Riesgo Psicosocial", "COPASST", "Auditoría HSEQ", "Seguridad Conductual"]
+            keywords = ["SG-SST", "Decreto 1072", "Resolución 0312", "ISO 45001", "Riesgo Psicosocial", "Inteligencia Artificial en SST", "Prompt Engineering", "COPASST"]
             
         elif "analytics" in track_name or "people_analytics" in track_name:
-            title = "People Analytics Specialist & Business Analyst (HR)"
-            summary = "Magíster en Gestión Sostenible del Talento Humano y Psicólogo con enfoque analítico en People Analytics y Business Intelligence. Especialista en recopilar, modelar y analizar datos financieros y de personal utilizando Python, Power BI y Excel Avanzado. Apasionado por automatizar reportes de nómina, calcular tasas de absorción y costos de personal para respaldar la toma de decisiones estratégicas de la gerencia con datos medibles."
+            title = "People Analytics Specialist & Business Analyst (HR & IA)"
+            summary = "Magíster en Gestión Sostenible del Talento Humano y Psicólogo con enfoque analítico en People Analytics y Business Intelligence. Especialista en la automatización de métricas de personal utilizando Python, Power BI y Prompt Engineering. Experto en estructurar tableros de nómina, calcular tasas de absorción y costos de personal, integrando modelos de Inteligencia Artificial para el análisis de sentimientos en encuestas de clima y automatización de reportes ejecutivos."
             exp_vafi = [
-                "**Situación/Acción**: Procesamiento manual lento de reportes financieros y nómina en la Vicerrectoría. **Resultado (STAR)**: Diseñé e implementé tableros interactivos en Power BI y scripts de análisis exploratorio, reduciendo el tiempo de generación de informes de gestión de personal en un 40%.",
-                "Estructuración de análisis predictivos de costos laborales y tasas de absorción de personal para sustentar el presupuesto anual de la institución.",
-                "Modelado de datos de clima laboral y ausentismo utilizando métricas de People Analytics para identificar áreas críticas de intervención."
+                "**Situación/Acción**: Procesamiento manual de reportes financieros y nómina en la UPTC. **Resultado (STAR)**: Diseñé e implementé tableros en Power BI y scripts de análisis exploratorio, automatizando reportes y reduciendo en un 40% el tiempo operativo para la Vicerrectoría.",
+                "Modelado de presupuestos de personal y tasas de absorción institucional mediante tableros dinámicos.",
+                "Implementación de flujos de análisis de datos de recursos humanos aplicando Prompt Engineering para el procesamiento semi-automático de reportes descriptivos de personal."
             ]
             exp_emtelco = [
-                "**Situación/Acción**: Necesidad de estandarizar el entrenamiento de líderes en Emtelco. **Resultado (STAR)**: Creé la Escuela de Líderes virtual (17 cursos), capacitando y graduando a 480 líderes nacionales, lo cual movilizó los KPIs de Clima Organizacional y redujo la rotación temprana en 12%.",
-                "Análisis cuantitativo de brechas de habilidades y diseño de evaluaciones del desempeño basadas en competencias.",
-                "Control de indicadores de capacitación y efectividad del aprendizaje mediante métricas integradas."
+                "**Situación/Acción**: Necesidad de estandarizar capacitación operativa en Emtelco. **Resultado (STAR)**: Diseñé la Escuela de Líderes virtual con 17 cursos estructurados, graduando a 480 supervisores y reduciendo la rotación temprana de personal en 12%.",
+                "Estructuración de matrices de competencias organizacionales y análisis de brechas de habilidades con analítica de datos.",
+                "Uso de asistentes de Inteligencia Artificial para acelerar el diseño de guías curriculares del programa de entrenamiento corporativo."
             ]
-            keywords = ["People Analytics", "Power BI", "Excel Avanzado", "Python", "SQL", "Modelado Financiero", "Métricas de HR", "Automatización de Reportes", "HR Analytics"]
+            keywords = ["People Analytics", "Power BI", "Python", "SQL", "Prompt Engineering", "Inteligencia Artificial Generativa", "Modelado Financiero", "Métricas de HR"]
             
         else: # Executive / HR Generalist
-            title = "Director / Coordinador de Gestión Humana y Desarrollo Organizacional"
-            summary = "Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psicólogo Organizacional con más de 4 años de trayectoria impulsando la transformación cultural y de liderazgo en el sector público y privado. Experto en alinear las estrategias de capacitación, selección por competencias y seguridad laboral con los objetivos financieros y de crecimiento del negocio."
+            title = "Jefe / Coordinador de Gestión Humana, SST y Transformación Digital"
+            summary = "Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psicólogo Organizacional con más de 4 años de trayectoria liderando procesos de recursos humanos y bienestar en el sector público y privado. Experto en dirigir estrategias de capacitación a gran escala, selección por competencias y sistemas SG-SST, incorporando Inteligencia Artificial (Prompt Engineering y automatización) para modernizar y optimizar la gestión del talento."
             exp_vafi = [
-                "Brindar soporte estratégico a la alta gerencia (Vicerrectoría) para la toma de decisiones relativas a la planeación del talento humano, nómina y procesos técnicos de personal.",
-                "Diseño y supervisión de proyectos de mejora en clima laboral, asegurando un ambiente de trabajo positivo y de alto rendimiento en equipos administrativos.",
-                "Optimización de procesos internos mediante digitalización de reportes de control y análisis de estructura organizacional."
+                "Soporte estratégico a la Vicerrectoría Administrativa y Financiera para la planeación del presupuesto del talento humano y control de nómina.",
+                "Optimización de procesos de personal mediante la adopción de herramientas de analítica y asistentes de IA para el reclutamiento.",
+                "Dirección de proyectos de mejora en clima organizacional y mitigación del riesgo psicosocial de forma integrada con el SG-SST."
             ]
             exp_emtelco = [
-                "Liderar la estrategia nacional de desarrollo de talento a través de la Escuela de Líderes Emtelco (1° y 2° cohorte), capacitando y certificando a 480 colaboradores.",
-                "Asesoría directa a gerentes y líderes organizacionales para la identificación y plan de sucesión del talento clave.",
-                "Monitoreo de evaluaciones de desempeño a gran escala y formulación de planes de desarrollo individual."
+                "Estructuración nacional de la Escuela de Líderes de Emtelco (1° y 2° cohorte), capacitando y certificando a 480 mandos medios.",
+                "Asesoría directa a líderes operativos para la alineación del desempeño de equipos con las metas de productividad del negocio.",
+                "Modelado de planes de capacitación integrando tecnologías digitales y pedagogías ágiles."
             ]
-            keywords = ["Gestión del Talento", "Liderazgo", "Cultura Organizacional", "Clima Laboral", "Desarrollo Organizacional", "Gestión del Cambio", "Planeación Estratégica", "Socio Estratégico (HRBP)"]
+            keywords = ["Gestión del Talento", "Liderazgo", "Cultura Organizacional", "Clima Laboral", "Inteligencia Artificial", "Transformación Digital", "SG-SST", "Gestión del Cambio"]
 
         # Build Markdown Document
         cv_md = f"""# {name.upper()}
@@ -138,6 +138,6 @@ Contacto: {phone} | {email} | [LinkedIn]({linkedin}) | Tunja, Colombia
 
 if __name__ == "__main__":
     opt = ATSOptimizerAgent()
-    res = opt.get_optimized_cv("people_analytics")
+    res = opt.get_optimized_cv("sst")
     print(f"Generated optimized CV for: {res['track']}")
     print(res["content"][:600])
