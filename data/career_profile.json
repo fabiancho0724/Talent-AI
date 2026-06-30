@@ -1,0 +1,153 @@
+{
+  "personal_info": {
+    "name": "Fabián Leonardo Cely Cely",
+    "document": "1.049.618.091",
+    "professional_card": "252942",
+    "title": "Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Humano y Especialista en SST",
+    "email": "fabian.cely0724@gmail.com",
+    "phone": "+57 311-334-0900",
+    "linkedin": "www.linkedin.com/in/fabianleonardocely0724",
+    "location": "Tunja, Colombia",
+    "languages": [
+      {
+        "language": "Español",
+        "level": "Nativo"
+      },
+      {
+        "language": "Inglés",
+        "level": "B2"
+      }
+    ]
+  },
+  "summary": "Psicólogo organizacional, Magíster en Gestión Sostenible del Talento Humano y especialista en Seguridad y Salud en el Trabajo, con más de tres años de experiencia en el sector público y privado, impulsando la transformación y el desarrollo sostenible de las organizaciones a través del talento humano. Especializado en diseño, implementación y evaluación de iniciativas que optimizan el desempeño de equipos, potencian el compromiso laboral y aseguran el cumplimiento normativo de SST y gestión del riesgo psicosocial. Competencias analíticas avanzadas para People Analytics utilizando Excel, Power BI y Python para respaldar decisiones estratégicas de recursos humanos con datos e indicadores.",
+  "education": [
+    {
+      "degree": "Maestría en Gestión Sostenible del Talento Humano",
+      "institution": "Universidad El Bosque",
+      "status": "Graduado / Cursado",
+      "period": "2023 - 2025"
+    },
+    {
+      "degree": "Especialización en Seguridad y Salud en el Trabajo",
+      "institution": "Universidad Santo Tomás de Aquino",
+      "status": "Graduado",
+      "period": "2023"
+    },
+    {
+      "degree": "Psicólogo",
+      "institution": "Universidad Cooperativa de Colombia",
+      "status": "Graduado",
+      "period": "2018 - 2022"
+    }
+  ],
+  "complementary_education": [
+    {
+      "type": "Diplomado",
+      "title": "Gestión Integral de la Seguridad y Salud en el Trabajo",
+      "institution": "Universidad Santo Tomás",
+      "year": "2024"
+    },
+    {
+      "type": "Certificación",
+      "title": "Auditor Interno en Sistemas de Gestión. NTC ISO 45001:2018 - Decreto 1072:2015",
+      "institution": "ICONTEC",
+      "year": "2023"
+    },
+    {
+      "type": "Curso",
+      "title": "Sistema de Gestión de la Seguridad y Salud en el Trabajo SG-SST",
+      "institution": "SENA",
+      "year": "2023"
+    },
+    {
+      "type": "Diplomado",
+      "title": "Prevención del Suicidio",
+      "institution": "ASCOFAPSI",
+      "year": "2022"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Analista - VAFI",
+      "company": "Universidad Pedagógica y Tecnológica de Colombia (UPTC)",
+      "period": "06/06/2023 - Actual",
+      "manager": {
+        "name": "Luis Ángel Lara González",
+        "role": "Vicerrector Administrativo y Financiero",
+        "contact": "7436217 - Ext. 2368",
+        "email": "administrative@uptc.edu.co"
+      },
+      "functions": [
+        "Llevar a cabo y evaluar labores tanto técnicas como administrativas vinculadas al personal, ejecutando planes y proyectos relativos a la gestión de recursos humanos para promover y sostener un ambiente laboral positivo.",
+        "Elaborar informes financieros de gerencia, análisis de nómina y tasas de absorción, detallando métricas relacionadas con costos de personal.",
+        "Analizar datos financieros vinculados a la gestión del talento humano para identificar áreas de mejora y oportunidades de optimización.",
+        "Identificar y proponer mejoras en los procesos técnicos y administrativos relacionados con la gestión del personal.",
+        "Utilizar herramientas y sistemas de análisis de datos para tomar decisiones basadas en evidencia que favorezcan la eficiencia y sostenibilidad del área de recursos humanos.",
+        "Brindar soporte técnico y administrativo a la Vicerrectoría Administrativa y Financiera en la toma de decisiones estratégicas relacionadas con el talento humano."
+      ],
+      "achievements": [
+        "Optimización de reportes de nómina y análisis de costos mediante dashboards interactivos, reduciendo el tiempo de procesamiento de información gerencial.",
+        "Apoyo directo en la estructuración administrativa de proyectos de vinculación de personal en la UPTC."
+      ]
+    },
+    {
+      "role": "Psicólogo Desarrollo Humano",
+      "company": "EMTELCO CX & BPO",
+      "period": "17/06/2020 - 27/11/2022",
+      "manager": {
+        "name": "Elvis Johan Amaya Velasquez",
+        "role": "Líder de Desarrollo Humano",
+        "contact": "3104971121"
+      },
+      "functions": [
+        "Diseñar, implementar y evaluar programas de desarrollo del talento humano en la organización, trabajando con líderes y gerentes para mejorar la efectividad y productividad.",
+        "Realizar evaluaciones de necesidades de capacitación y desarrollo para identificar áreas de mejora en las habilidades y competencias de los empleados.",
+        "Diseñar y desarrollar programas de capacitación y desarrollo alineados con los objetivos y estrategias de la organización.",
+        "Proporcionar asesoramiento y apoyo en la selección, evaluación y desarrollo de personal para asegurar la retención y captación del mejor talento.",
+        "Participar en la identificación y análisis de los factores que afectan el desempeño de los empleados y proporcionar recomendaciones."
+      ],
+      "achievements": [
+        "Movilización de indicadores clave de Clima Organizacional a nivel nacional.",
+        "Creación de la 1° y 2° Cohorte de la Escuela de Líderes Emtelco, diseñando 17 cursos virtuales que capacitaron y graduaron a un total de 480 líderes de la organización."
+      ]
+    }
+  ],
+  "skills": {
+    "technical": [
+      "Excel",
+      "Power BI",
+      "PowerPoint",
+      "Word",
+      "Python",
+      "Adobe Premiere",
+      "Adobe Photoshop",
+      "Lightroom"
+    ],
+    "professional_competencies": [
+      "Expresión Oral",
+      "Trabajo en Equipo",
+      "Resolución de Problemas",
+      "Análisis de Perfiles",
+      "Creación de talleres y capacitaciones",
+      "Liderazgo",
+      "Evaluación del Clima Organizacional",
+      "Sistemas de Gestión SG-SST",
+      "Riesgo Psicosocial",
+      "Auditorías NTC ISO 45001"
+    ]
+  },
+  "references": [
+    {
+      "name": "Jader Arrieta Cabrera",
+      "role": "Analista de Aprendizaje Organizacional",
+      "company": "SURA Seguros",
+      "phone": "3058189664"
+    },
+    {
+      "name": "Luis Ángel Lara González",
+      "role": "Vicerrector Administrativo y Financiero",
+      "company": "Universidad Pedagógica y Tecnológica de Colombia",
+      "phone": "7436217 - Ext. 2368"
+    }
+  ]
+}

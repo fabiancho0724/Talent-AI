@@ -1,0 +1,26 @@
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+
+# Sensitive Personal Data (DNI, Diplomas, Credentials)
+Documentos Importantes/
+DNI.pdf
+DNI2.pdf
+TarjetaProfesional.pdf
+
+# Local Application Data & Cache (Gemini Workspace logs/conversation data)
+.gemini/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

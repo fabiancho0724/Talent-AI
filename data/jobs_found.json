@@ -1,0 +1,92 @@
+[
+  {
+    "id": "JOB_001",
+    "title": "Coordinador de Seguridad y Salud en el Trabajo (SST)",
+    "company": "Constructora Bolívar",
+    "location": "Bogotá / Híbrido",
+    "salary": 4500000,
+    "modality": "Híbrido",
+    "language": "Español",
+    "description": "Buscamos un Coordinador de SST apasionado por la seguridad y la prevención de riesgos laborales. Responsable de implementar y auditar el Sistema de Gestión SG-SST de acuerdo con el Decreto 1072 y la Resolución 0312. Debe contar con posgrado en SST, licencia vigente, curso de 50 horas y certificación como auditor interno ISO 45001.",
+    "requirements": {
+      "skills": ["SG-SST", "Resolución 0312", "Decreto 1072", "COPASST", "Auditoría ISO 45001", "Riesgo Psicosocial", "Investigación de Accidentes"],
+      "experience_years": 3,
+      "education": "Especialización en SST",
+      "languages": ["Español"]
+    },
+    "source": "LinkedIn Jobs",
+    "application_url": "https://www.linkedin.com/jobs/search/?keywords=Coordinador%20SST%20Constructora%20Bolivar"
+  },
+  {
+    "id": "JOB_002",
+    "title": "Analista Senior de People Analytics & BI",
+    "company": "Rappi",
+    "location": "Remoto (Colombia)",
+    "salary": 6500000,
+    "modality": "Remoto",
+    "language": "Inglés B2",
+    "description": "Estamos en búsqueda de un Analista de People Analytics para transformar los datos de recursos humanos en insights de negocio. Diseñarás tableros en Power BI para el análisis de nómina, rotación, costos de personal y desempeño laboral. Requisitos: manejo avanzado de Excel y Power BI. Deseable conocimiento en Python/R y SQL.",
+    "requirements": {
+      "skills": ["Power BI", "Excel Avanzado", "People Analytics", "Python", "SQL", "Indicadores de Gestión", "Modelado de datos"],
+      "experience_years": 3,
+      "education": "Profesional (Psicología, Ingeniería, Administración)",
+      "languages": ["Español", "Inglés"]
+    },
+    "source": "GetOnBoard",
+    "application_url": "https://www.getonboard.dev/jobs/people-analytics"
+  },
+  {
+    "id": "JOB_003",
+    "title": "HR Business Partner (HRBP)",
+    "company": "Mercado Libre",
+    "location": "Medellín / Híbrido",
+    "salary": 7500000,
+    "modality": "Híbrido",
+    "language": "Inglés B2",
+    "description": "Buscamos un HRBP que actúe como socio estratégico para nuestras áreas operativas. Liderará planes de clima laboral, desarrollo de liderazgo (Escuela de Líderes), gestión del cambio y retención de talento. Perfil: Psicólogo con posgrado en Gestión Humana o afines, experiencia sólida en liderazgo y comunicación organizacional.",
+    "requirements": {
+      "skills": ["Clima Laboral", "Liderazgo", "Cultura Organizacional", "Desarrollo Organizacional", "Gestión del Cambio", "Escuela de Líderes"],
+      "experience_years": 4,
+      "education": "Magíster en Gestión del Talento o Especialización en Recursos Humanos",
+      "languages": ["Español", "Inglés"]
+    },
+    "source": "LinkedIn Jobs",
+    "application_url": "https://www.linkedin.com/jobs/search/?keywords=HRBP%20Mercado%20Libre"
+  },
+  {
+    "id": "JOB_004",
+    "title": "Jefe de Gestión Humana y SST",
+    "company": "Grupo Nutresa",
+    "location": "Medellín / Presencial",
+    "salary": 9000000,
+    "modality": "Presencial",
+    "language": "Español",
+    "description": "Liderar el departamento de Gestión Humana y SST a nivel de planta de producción. Responsable del cumplimiento del SG-SST (Dec 1072), programas de desarrollo organizacional, selección de personal de planta, auditorías normativas e indicadores de ausentismo y accidentalidad. Psicólogo con posgrado en SST y Gestión Humana.",
+    "requirements": {
+      "skills": ["SG-SST", "Gestión del Desempeño", "Auditorías SST", "Selección de Personal", "Bienestar Laboral", "Cumplimiento Normativo"],
+      "experience_years": 5,
+      "education": "Especialización en SST o Maestría en Talento Humano",
+      "languages": ["Español"]
+    },
+    "source": "Computrabajo",
+    "application_url": "https://www.computrabajo.com.co/trabajos-de-jefe-de-gestion-humana"
+  },
+  {
+    "id": "JOB_005",
+    "title": "HR Data & Reporting Analyst",
+    "company": "Globant",
+    "location": "Remoto (Colombia)",
+    "salary": 5000000,
+    "modality": "Remoto",
+    "language": "Inglés B2",
+    "description": "Buscamos un Analista de Reportes de HR para apoyar el modelado financiero y de nómina de nuestros equipos globales. Automatización de reportes e informes de KPI de recursos humanos.",
+    "requirements": {
+      "skills": ["Excel Avanzado", "Power BI", "Automatización de Reportes", "Indicadores de Gestión", "Nómina"],
+      "experience_years": 2,
+      "education": "Profesional",
+      "languages": ["Español", "Inglés"]
+    },
+    "source": "Glassdoor",
+    "application_url": "https://www.linkedin.com/jobs/search/?keywords=HR%20Analyst%20Globant"
+  }
+]

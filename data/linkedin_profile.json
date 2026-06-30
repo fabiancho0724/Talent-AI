@@ -1,0 +1,29 @@
+{
+  "profile_url": "www.linkedin.com/in/fabianleonardocely0724",
+  "headline": "Psicólogo Organizacional | Magíster en Gestión Sostenible del Talento Humano | Especialista en SST",
+  "about": "Psicólogo organizacional y especialista en SST, apasionado por la intersección entre el bienestar laboral, el cumplimiento normativo y la gestión del talento orientada a datos. Con experiencia implementando escuelas de líderes, evaluando clima organizacional y diseñando tableros de control financieros y de personal (People Analytics). Creo firmemente en que la sostenibilidad de un negocio reside en la salud, seguridad y desarrollo de sus colaboradores.",
+  "experience": [
+    {
+      "role": "Analista - VAFI",
+      "company": "Universidad Pedagógica y Tecnológica de Colombia",
+      "duration": "06/2023 - Presente",
+      "description": "Responsable del análisis de datos financieros y de personal para la toma de decisiones estratégicas. Elaboración de reportes de nómina y análisis de costos. Uso de herramientas de visualización."
+    },
+    {
+      "role": "Psicólogo Desarrollo Humano",
+      "company": "Emtelco CX & BPO",
+      "duration": "06/2020 - 11/2022",
+      "description": "Líder de programas de desarrollo y capacitación corporativa. Creador de la Escuela de Líderes (480 egresados). Gestión de clima organizacional a nivel nacional."
+    }
+  ],
+  "skills": [
+    "Recursos Humanos",
+    "Seguridad y Salud en el Trabajo",
+    "Power BI",
+    "Análisis de datos",
+    "Psicología Organizacional",
+    "Clima Organizacional",
+    "Liderazgo",
+    "Formación de líderes"
+  ]
+}

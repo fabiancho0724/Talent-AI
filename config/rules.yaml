@@ -1,0 +1,17 @@
+minimum_match: 80
+auto_apply: false
+require_user_approval: true
+generate_custom_cv: true
+generate_cover_letter: true
+linkedin_optimization: true
+international_jobs: true
+remote_jobs_priority: true
+executive_positions_priority: true
+daily_search_interval_hours: 6
+max_applications_per_day: 30
+interview_preparation_enabled: true
+continuous_learning_enabled: true
+career_growth_mode: aggressive
+api_keys:
+  gemini: "" # User can supply Gemini API key here
+  openai: ""

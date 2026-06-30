@@ -1,0 +1,24 @@
+[
+  {
+    "application_id": "APP_001",
+    "job_id": "JOB_001",
+    "title": "Coordinador de Seguridad y Salud en el Trabajo (SST)",
+    "company": "Constructora Bolívar",
+    "applied_date": "2026-06-24",
+    "status": "En Proceso",
+    "custom_cv_path": "optimized_cvs/CV_SST_Fabian_Cely.md",
+    "cover_letter_path": "cover_letters/Carta_SST_ConstructoraBolivar.md",
+    "notes": "Postulación realizada a través del portal de empleo. Se envió el CV adaptado con enfoque normativo y certificación ISO 45001."
+  },
+  {
+    "application_id": "APP_1782339538",
+    "job_id": "JOB_002",
+    "title": "Analista Senior de People Analytics & BI",
+    "company": "Rappi",
+    "applied_date": "2026-06-24",
+    "status": "Enviado",
+    "custom_cv_path": "output/optimized_cvs\\CV_Fabian_Cely_Rappi_SST.md",
+    "cover_letter_path": "output/cover_letters\\Carta_Presentacion_Fabian_Cely_Rappi.md",
+    "notes": "Aplicación realizada autónomamente en el track: SST."
+  }
+]

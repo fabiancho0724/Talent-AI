@@ -1,0 +1,33 @@
+matching_weights:
+  skills: 0.30
+  experience: 0.25
+  education: 0.15
+  salary: 0.10
+  modality: 0.10
+  language: 0.10
+
+classification_tiers:
+  priority_maxima:
+    min: 95
+    max: 100
+    label: "Prioridad Máxima"
+  aplicacion_inmediata:
+    min: 90
+    max: 94
+    label: "Aplicación Inmediata"
+  muy_recomendada:
+    min: 80
+    max: 89
+    label: "Muy Recomendada"
+  recomendada:
+    min: 70
+    max: 79
+    label: "Recomendada"
+  opcional:
+    min: 60
+    max: 69
+    label: "Opcional"
+  no_aplicar:
+    min: 0
+    max: 59
+    label: "No Aplicar"
