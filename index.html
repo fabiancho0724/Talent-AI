@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent AI Autopilot Ultra Enterprise - Cockpit</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0b0c10',
+                        glassBg: 'rgba(23, 29, 38, 0.65)',
+                        neonBlue: '#00d2ff',
+                        neonAccent: '#0072ff',
+                        textMuted: '#8892b0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-glassBg backdrop-blur-[12px] border border-white/5 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.25)];
+            }
+            .neon-text-glow {
+                text-shadow: 0 0 10px rgba(0, 210, 255, 0.35);
+            }
+            .custom-scrollbar::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-track {
+                background: rgba(0,0,0,0.1);
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb {
+                background: rgba(0, 210, 255, 0.3);
+                border-radius: 4px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                background: rgba(0, 210, 255, 0.6);
+            }
+        }
+        
+        body {
+            background: radial-gradient(circle at top right, #0d1b2a, #0b0c10);
+            font-family: 'Inter', sans-serif;
+            color: #e0e6ed;
+        }
+        
+        .tab-btn.active {
+            @apply border-neonBlue text-neonBlue bg-white/5;
+        }
+    </style>
+</head>
+<body class="min-h-screen custom-scrollbar antialiased">
+
+    <!-- HEADER -->
+    <header class="border-b border-white/5 bg-black/30 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="font-outfit font-extrabold text-2xl md:text-3xl text-white tracking-wide flex items-center gap-3">
+                    <span class="bg-gradient-to-r from-neonBlue to-neonAccent text-transparent bg-clip-text neon-text-glow">
+                        TALENT AI AUTOPILOT ULTRA ENTERPRISE
+                    </span>
+                    <span class="text-xs bg-neonBlue/20 text-neonBlue border border-neonBlue/30 px-2 py-0.5 rounded-full">ULTRA PRO</span>
+                </h1>
+                <p class="text-textMuted text-sm mt-1 font-light">Ecosistema Autónomo de Optimización de Carrera, Headhunting y Aplicación Inteligente</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-white font-semibold text-sm">Fabián Leonardo Cely Cely</p>
+                    <p class="text-xs text-textMuted">Psicólogo Organizacional & Especialista SST</p>
+                </div>
+                <div class="w-10 h-10 rounded-full border border-neonBlue/30 bg-neonBlue/10 flex items-center justify-center text-neonBlue text-lg font-bold">
+                    FL
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <!-- SIDEBAR FILTERS -->
+        <aside class="lg:col-span-1 space-y-6">
+            
+            <!-- CANDIDATE PROFILE SUMMARY CARD -->
+            <div class="glass-panel p-5 space-y-4">
+                <h3 class="text-neonBlue font-outfit font-semibold text-base uppercase tracking-wider border-b border-white/5 pb-2">
+                    <i class="fa-solid fa-id-card mr-2"></i>Mi Perfil Profesional
+                </h3>
+                <div class="space-y-3 text-sm">
+                    <p><strong class="text-white">Licencia SST:</strong> 252942</p>
+                    <p><strong class="text-white">Ubicación:</strong> Tunja, Colombia</p>
+                    <p><strong class="text-white">Contacto:</strong> +57 311-334-0900</p>
+                    <p><strong class="text-white">Email:</strong> fabian.cely0724@gmail.com</p>
+                    <p class="break-all"><strong class="text-white">LinkedIn:</strong> <br><span class="text-neonBlue hover:underline cursor-pointer">www.linkedin.com/in/fabianleonardocely0724</span></p>
+                </div>
+            </div>
+
+            <!-- SEARCH ENGINE & FILTER TOOLS -->
+            <div class="glass-panel p-5 space-y-5">
+                <h3 class="text-neonBlue font-outfit font-semibold text-base uppercase tracking-wider border-b border-white/5 pb-2">
+                    <i class="fa-solid fa-sliders mr-2"></i>Filtro de Empleos
+                </h3>
+                
+                <!-- Search text -->
+                <div class="space-y-2">
+                    <label for="search-input" class="text-xs text-textMuted font-bold">Búsqueda rápida:</label>
+                    <div class="relative">
+                        <input id="search-input" type="text" placeholder="Ej: SST, Rappi..." class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-neonBlue pl-8">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-xs text-textMuted"></i>
+                    </div>
+                </div>
+
+                <!-- Tracks Selector -->
+                <div class="space-y-2">
+                    <label class="text-xs text-textMuted font-bold">Tracks de Carrera:</label>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="track-sst" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            SST / HSEQ
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="track-analytics" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            People Analytics / BI
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="track-hr" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            HR Business Partner (HRBP)
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="track-executive" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            Liderazgo Ejecutivo
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Modality Filter -->
+                <div class="space-y-2">
+                    <label class="text-xs text-textMuted font-bold">Modalidad:</label>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="modal-remote" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            Remoto
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="modal-hybrid" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            Híbrido
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-gray-300 hover:text-white">
+                            <input type="checkbox" id="modal-onsite" checked class="rounded border-white/10 text-neonBlue focus:ring-0">
+                            Presencial
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Salary Slider -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs text-textMuted font-bold">
+                        <span>Salario Mínimo:</span>
+                        <span id="salary-val" class="text-neonBlue">$3,000,000 COP</span>
+                    </div>
+                    <input type="range" id="salary-slider" min="2000000" max="10000000" value="3000000" step="500000" class="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-neonBlue">
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT COCKPIT -->
+        <main class="lg:col-span-3 space-y-6">
+            
+            <!-- TABS CONTROLLER -->
+            <div class="glass-panel p-2 flex flex-wrap gap-2 overflow-x-auto text-sm">
+                <button onclick="switchTab('tab-dna')" id="btn-tab-dna" class="tab-btn active px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-dna mr-2"></i>Career DNA
+                </button>
+                <button onclick="switchTab('tab-analyzer')" id="btn-tab-analyzer" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-magnifying-glass-chart mr-2"></i>ATS Analyzer
+                </button>
+                <button onclick="switchTab('tab-optimizer')" id="btn-tab-optimizer" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-file-pen mr-2"></i>CV Optimizer
+                </button>
+                <button onclick="switchTab('tab-linkedin')" id="btn-tab-linkedin" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-brands fa-linkedin-in mr-2"></i>LinkedIn SEO
+                </button>
+                <button onclick="switchTab('tab-jobs')" id="btn-tab-jobs" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-briefcase mr-2"></i>Buscador de Empleos
+                </button>
+                <button onclick="switchTab('tab-tracker')" id="btn-tab-tracker" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-circle-nodes mr-2"></i>Aplicaciones (Seguimiento)
+                </button>
+                <button onclick="switchTab('tab-interview')" id="btn-tab-interview" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-microphone-lines mr-2"></i>Entrevistas Prep
+                </button>
+                <button onclick="switchTab('tab-coaching')" id="btn-tab-coaching" class="tab-btn px-4 py-2.5 rounded-lg border border-transparent font-medium text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i>Brechas & Mentor
+                </button>
+            </div>
+
+            <!-- CONTENT WINDOWS -->
+            <div id="cockpit-container">
+                
+                <!-- TAB 1: CAREER DNA -->
+                <div id="tab-dna" class="tab-content space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Mapa de Posicionamiento de ADN Profesional</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                <h4 class="text-neonBlue font-semibold mb-2">Pilares de Marca</h4>
+                                <ul class="space-y-2 text-sm text-gray-300">
+                                    <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>Psicología Organizacional</li>
+                                    <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>Seguridad y Salud (SG-SST)</li>
+                                    <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>People Analytics & BI</li>
+                                    <li><i class="fa-solid fa-caret-right text-neonBlue mr-2"></i>Gestión de Educación Superior</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5 flex flex-col justify-center">
+                                <h4 class="text-neonBlue font-semibold mb-3">Métricas del Perfil</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-xs text-textMuted">Experiencia:</p>
+                                        <p class="text-xl font-bold text-white">4.5 Años</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-textMuted">Inglés:</p>
+                                        <p class="text-xl font-bold text-white">B2 (Fluido)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                <h4 class="text-neonBlue font-semibold mb-2">Proyecciones de Mercado</h4>
+                                <ul class="space-y-1.5 text-xs text-gray-300">
+                                    <li><strong>Coordinador SST:</strong> 4.5M - 6.5M COP</li>
+                                    <li><strong>Especialista People Analytics:</strong> 6.0M - 8.5M COP</li>
+                                    <li><strong>HRBP Senior:</strong> 6.5M - 9.0M COP</li>
+                                    <li><strong>Jefe de Talento Humano:</strong> 8.5M - 13.0M COP</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- SWOT / DOFA GRID -->
+                        <div>
+                            <h3 class="font-bold text-white mb-4">Matriz DOFA Estratégica</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- F -->
+                                <div class="border border-green-500/20 bg-green-500/5 rounded-xl p-4">
+                                    <h4 class="text-green-400 font-bold text-sm mb-2 border-b border-green-500/10 pb-1 uppercase"><i class="fa-solid fa-shield-halved mr-2"></i>Fortalezas</h4>
+                                    <ul class="text-xs space-y-2 text-gray-300">
+                                        <li>• Híbrido único: Psicólogo Organizacional Especialista en SST (Licencia y ISO 45001 ICONTEC).</li>
+                                        <li>• Postgrado Estratégico: Magíster en Gestión Sostenible del Talento Humano (Universidad El Bosque).</li>
+                                        <li>• Perfil Tecnológico: Reportes Power BI, Excel Avanzado y Python para People Analytics.</li>
+                                    </ul>
+                                </div>
+                                <!-- D -->
+                                <div class="border border-yellow-500/20 bg-yellow-500/5 rounded-xl p-4">
+                                    <h4 class="text-yellow-400 font-bold text-sm mb-2 border-b border-yellow-500/10 pb-1 uppercase"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Debilidades</h4>
+                                    <ul class="text-xs space-y-2 text-gray-300">
+                                        <li>• Falta de certificaciones internacionales en HSEQ (NEBOSH o equivalentes).</li>
+                                        <li>• Brecha técnica en bases de datos relacionales robustas (SQL).</li>
+                                        <li>• Errores y typos menores identificados en CV original ("Phyton" por "Python").</li>
+                                    </ul>
+                                </div>
+                                <!-- O -->
+                                <div class="border border-blue-500/20 bg-blue-500/5 rounded-xl p-4">
+                                    <h4 class="text-blue-400 font-bold text-sm mb-2 border-b border-blue-500/10 pb-1 uppercase"><i class="fa-solid fa-bullseye mr-2"></i>Oportunidades</h4>
+                                    <ul class="text-xs space-y-2 text-gray-300">
+                                        <li>• Vacantes de People Analytics que requieren combinación de datos y teoría psicológica.</li>
+                                        <li>• Creciente demanda de consultoría en Riesgo Psicosocial y Bienestar en Colombia.</li>
+                                        <li>• Cargos regionales de HRBP con salarios en USD para perfiles con inglés B2.</li>
+                                    </ul>
+                                </div>
+                                <!-- A -->
+                                <div class="border border-red-500/20 bg-red-500/5 rounded-xl p-4">
+                                    <h4 class="text-red-400 font-bold text-sm mb-2 border-b border-red-500/10 pb-1 uppercase"><i class="fa-solid fa-bolt mr-2"></i>Amenazas</h4>
+                                    <ul class="text-xs space-y-2 text-gray-300">
+                                        <li>• Alta competencia en perfiles tradicionales/generalistas de recursos humanos.</li>
+                                        <li>• Mayor automatización en procesos de selección tradicionales.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TIMELINE PATH -->
+                        <div>
+                            <h3 class="font-bold text-white mb-4">Ruta Crítica de Crecimiento</h3>
+                            <div class="space-y-4">
+                                <div class="timeline-phase">
+                                    <h4 class="text-white font-semibold">Fase 1: Optimización y Transición (0-1 año)</h4>
+                                    <p class="text-xs text-textMuted mt-1">Corrección de filtros ATS, destaque de reportes Power BI en UPTC, certificación en SQL y auditorías integradas ISO 45001.</p>
+                                </div>
+                                <div class="timeline-phase">
+                                    <h4 class="text-white font-semibold">Fase 2: Consolidación Estratégica (1-3 años)</h4>
+                                    <p class="text-xs text-textMuted mt-1">Posicionamiento en cargos de HRBP o Líder de People Analytics. Fusión de cultura con mitigación de riesgos de SST.</p>
+                                </div>
+                                <div class="timeline-phase">
+                                    <h4 class="text-white font-semibold">Fase 3: Dirección Ejecutiva (3-5 años)</h4>
+                                    <p class="text-xs text-textMuted mt-1">Jefatura o Dirección integrada de Desarrollo Humano y SST a nivel corporativo nacional o regional.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ATS ANALYZER -->
+                <div id="tab-analyzer" class="tab-content hidden space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Auditoría ATS & Recruiter Score</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="bg-black/30 p-4 rounded-xl border border-white/5 text-center flex flex-col justify-center">
+                                <p class="text-xs text-textMuted font-bold uppercase tracking-wider">Overall Score</p>
+                                <p class="text-4xl font-extrabold text-neonBlue mt-2">82%</p>
+                                <div class="w-full bg-white/10 h-1.5 rounded-full mt-3 overflow-hidden">
+                                    <div class="bg-neonBlue h-full" style="width: 82%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-xl border border-white/5 text-center">
+                                <p class="text-xs text-textMuted font-bold uppercase">ATS Score</p>
+                                <p class="text-2xl font-bold text-white mt-1">78/100</p>
+                                <p class="text-[10px] text-yellow-400 mt-2"><i class="fa-solid fa-circle-exclamation mr-1"></i>Penalización por typo</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-xl border border-white/5 text-center">
+                                <p class="text-xs text-textMuted font-bold uppercase">SST Score</p>
+                                <p class="text-2xl font-bold text-white mt-1">92/100</p>
+                                <p class="text-[10px] text-green-400 mt-2"><i class="fa-solid fa-circle-check mr-1"></i>Licencia & ISO listos</p>
+                            </div>
+                            <div class="bg-black/30 p-4 rounded-xl border border-white/5 text-center">
+                                <p class="text-xs text-textMuted font-bold uppercase">Analytics Score</p>
+                                <p class="text-2xl font-bold text-white mt-1">75/100</p>
+                                <p class="text-[10px] text-gray-400 mt-2">Falta skill SQL</p>
+                            </div>
+                        </div>
+
+                        <!-- FINDINGS -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <h3 class="font-bold text-white text-base">Alertas y Correcciones Obligatorias</h3>
+                                
+                                <div class="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-xs flex gap-3">
+                                    <div class="text-red-500 text-lg"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                    <div>
+                                        <h5 class="text-red-400 font-bold">Error tipográfico crítico: "Phyton"</h5>
+                                        <p class="text-textMuted mt-1">Detectado en la sección de PROGRAMAS. Debe corregirse de inmediato a "Python" para evitar filtros de descarte automático.</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-xs flex gap-3">
+                                    <div class="text-yellow-500 text-lg"><i class="fa-solid fa-circle-info"></i></div>
+                                    <div>
+                                        <h5 class="text-yellow-400 font-bold">Palabras clave faltantes: SQL y Res 0312</h5>
+                                        <p class="text-textMuted mt-1">No se encontró el término "SQL" necesario para analistas de datos, ni la mención a la "Resolución 0312" clave en SST.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h3 class="font-bold text-white text-base">Habilidades Ocultas Identificadas</h3>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-white/5 rounded-lg text-xs border border-white/5">
+                                        <strong class="text-neonBlue">Modelado Financiero en Gestión Humana:</strong>
+                                        <p class="text-gray-300 mt-1">La experiencia elaborando reportes financieros de nómina y tasas de absorción en la UPTC demuestra habilidades cuantitativas superiores que deben ser más visibles.</p>
+                                    </div>
+                                    <div class="p-3 bg-white/5 rounded-lg text-xs border border-white/5">
+                                        <strong class="text-neonBlue">E-Learning e Instrucción Virtual:</strong>
+                                        <p class="text-gray-300 mt-1">Haber diseñado la Escuela de Líderes (17 cursos para 480 personas) califica al candidato en plataformas LMS y diseño instruccional.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CV OPTIMIZER -->
+                <div id="tab-optimizer" class="tab-content hidden space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-3 gap-4">
+                            <h2 class="text-xl font-bold font-outfit text-white">Optimizador STAR & Currículums Adaptados</h2>
+                            <div class="flex items-center gap-2">
+                                <label for="cv-track-select" class="text-xs text-textMuted font-bold">Seleccionar Enfoque:</label>
+                                <select id="cv-track-select" onchange="renderOptimizedCV()" class="bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                    <option value="sst">Safety & Health (SST)</option>
+                                    <option value="analytics">People Analytics / BI</option>
+                                    <option value="executive">Executive / HR BP</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 font-mono text-xs overflow-x-auto max-h-[500px] custom-scrollbar text-gray-300">
+                            <pre id="cv-preview-content"></pre>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="downloadCV()" class="bg-gradient-to-r from-neonBlue to-neonAccent text-white font-semibold text-xs px-5 py-2.5 rounded-lg hover:shadow-[0_0_15px_rgba(0,210,255,0.4)] transition-all">
+                                <i class="fa-solid fa-download mr-2"></i>Descargar CV (.md)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: LINKEDIN SEO -->
+                <div id="tab-linkedin" class="tab-content hidden space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Optimización de LinkedIn & SEO</h2>
+                        
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-white text-base">1. Propuestas de Titular (Headline) SEO</h3>
+                            <div class="space-y-2">
+                                <div class="p-3 bg-neonBlue/5 border border-neonBlue/15 rounded-lg text-xs">
+                                    <span class="text-[10px] bg-neonBlue/20 text-neonBlue px-1.5 py-0.5 rounded font-bold mr-2">Opción 1: Híbrida</span>
+                                    <code class="text-gray-300 select-all block mt-2 font-mono">Psicólogo Organizacional | Magíster en Gestión Sostenible del Talento Humano | Especialista en SST | Auditor ISO 45001 | Power BI & People Analytics</code>
+                                </div>
+                                <div class="p-3 bg-neonBlue/5 border border-neonBlue/15 rounded-lg text-xs">
+                                    <span class="text-[10px] bg-neonBlue/20 text-neonBlue px-1.5 py-0.5 rounded font-bold mr-2">Opción 2: Gestión Humana</span>
+                                    <code class="text-gray-300 select-all block mt-2 font-mono">HR Business Partner (HRBP) | Especialista SG-SST | People Analytics & Business Analyst | Dirección de Talento Humano basado en Datos</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-white text-base">2. Extracto "Acerca de" (About) Optimizado</h3>
+                            <div class="relative">
+                                <textarea readonly class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-xs text-gray-300 focus:outline-none h-60 custom-scrollbar leading-relaxed">Apasionado por potenciar el talento organizacional mediante el equilibrio perfecto entre el bienestar humano, el estricto cumplimiento normativo en Seguridad y Salud en el Trabajo (SST), y la toma de decisiones basada en datos (People Analytics).
+
+Como Psicólogo Organizacional, Magíster en Gestión Sostenible del Talento Humano y Especialista en SST (Auditor Interno ISO 45001 y Licencia vigente), cuento con una trayectoria liderando proyectos de alto impacto tanto en el sector público como en el privado.
+
+🎯 LOGROS CLAVE:
+• Escuela de Líderes (Emtelco CX & BPO): Creación e implementación virtual de la 1° y 2° cohorte, capacitando y graduando a 480 líderes organizacionales, lo que mejoró el clima laboral y disminuyó la rotación.
+• Analítica UPTC (Sector Público): Optimización y automatización de reportes de nómina y costos de personal mediante Power BI y análisis exploratorio de datos, reduciendo tiempos operativos en un 40%.
+
+🛠️ ÁREAS DE EXPERIENCIA:
+• Sistemas de Gestión: SG-SST, Estándares Mínimos (Res 0312), Dec 1072, Auditorías Internas NTC ISO 45001.
+• People Analytics: Dashboards en Power BI, Python, estructuración de KPIs de ausentismo, rotación y presupuestos de personal.
+• Gestión Humana: Desarrollo Organizacional, Capacitación virtual LMS, Selección de personal por competencias, Clima laboral y Gestión del Cambio.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-white text-base">3. Listado de SEO Keywords</h3>
+                            <p class="text-xs text-textMuted">Asegura la indexación incluyendo estas palabras clave en tu sección de Aptitudes (Skills):</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">People Analytics</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">SG-SST</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Decreto 1072</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Resolución 0312</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">ISO 45001</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Riesgo Psicosocial</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">COPASST</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Power BI</span>
+                                <span class="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-gray-300">Python para HR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: JOBS COCKPIT -->
+                <div id="tab-jobs" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                        
+                        <!-- List -->
+                        <div class="lg:col-span-3 space-y-4">
+                            <div class="flex justify-between items-center">
+                                <h2 class="text-xl font-bold font-outfit text-white">Ofertas de Empleo Encontradas</h2>
+                                <button onclick="triggerScraper()" class="text-xs bg-neonBlue/10 hover:bg-neonBlue/20 text-neonBlue border border-neonBlue/30 px-3 py-1.5 rounded-lg transition-all">
+                                    <i class="fa-solid fa-rotate mr-1"></i>Sincronizar
+                                </button>
+                            </div>
+                            
+                            <div id="jobs-list" class="space-y-4 max-h-[580px] overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- Dynamically Rendered -->
+                            </div>
+                        </div>
+
+                        <!-- Visual details & gauges -->
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="glass-panel p-5 space-y-6">
+                                <h3 class="text-base font-bold text-white border-b border-white/5 pb-2">Análisis de Compatibilidad Ponderada</h3>
+                                
+                                <div id="no-job-selected" class="text-center py-10 text-textMuted text-xs">
+                                    <i class="fa-solid fa-chart-line text-3xl mb-3 block"></i>
+                                    Selecciona un empleo de la lista para ver su desglose matemático de compatibilidad.
+                                </div>
+                                
+                                <div id="job-selected-details" class="hidden space-y-6">
+                                    <div class="text-center">
+                                        <h4 id="selected-job-title" class="text-white font-bold text-base leading-tight"></h4>
+                                        <p id="selected-job-company" class="text-neonBlue text-sm font-semibold mt-1"></p>
+                                        
+                                        <!-- Score Gauge Simulated -->
+                                        <div class="mt-4 inline-block bg-black/40 border border-white/10 rounded-full px-6 py-3">
+                                            <p class="text-xs text-textMuted uppercase font-bold tracking-wider">Match Global</p>
+                                            <p id="selected-job-score" class="text-3xl font-extrabold text-neonBlue mt-1"></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-3 text-xs">
+                                        <h5 class="text-white font-bold mb-1">Desglose de Compatibilidad:</h5>
+                                        
+                                        <div>
+                                            <div class="flex justify-between text-textMuted mb-1">
+                                                <span>🛠️ Habilidades (30%):</span>
+                                                <span id="score-skills" class="font-bold text-white"></span>
+                                            </div>
+                                            <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div id="bar-skills" class="bg-neonBlue h-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="flex justify-between text-textMuted mb-1">
+                                                <span>📈 Experiencia (25%):</span>
+                                                <span id="score-exp" class="font-bold text-white"></span>
+                                            </div>
+                                            <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div id="bar-exp" class="bg-neonBlue h-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="flex justify-between text-textMuted mb-1">
+                                                <span>🎓 Educación (15%):</span>
+                                                <span id="score-edu" class="font-bold text-white"></span>
+                                            </div>
+                                            <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div id="bar-edu" class="bg-neonBlue h-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="flex justify-between text-textMuted mb-1">
+                                                <span>💵 Salario (10%):</span>
+                                                <span id="score-salary" class="font-bold text-white"></span>
+                                            </div>
+                                            <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div id="bar-salary" class="bg-neonBlue h-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="flex justify-between text-textMuted mb-1">
+                                                <span>💻 Modalidad (10%):</span>
+                                                <span id="score-modal" class="font-bold text-white"></span>
+                                            </div>
+                                            <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div id="bar-modal" class="bg-neonBlue h-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="flex justify-between text-textMuted mb-1">
+                                                <span>🗣️ Idioma (10%):</span>
+                                                <span id="score-lang" class="font-bold text-white"></span>
+                                            </div>
+                                            <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div id="bar-lang" class="bg-neonBlue h-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/5">
+                                        <a id="btn-web-apply" href="#" target="_blank" class="bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold text-xs px-4 py-2.5 rounded-lg text-center transition-all">
+                                            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Ir a la Web
+                                        </a>
+                                        <button id="btn-auto-apply" class="bg-gradient-to-r from-neonBlue to-neonAccent text-white font-semibold text-xs px-4 py-2.5 rounded-lg hover:shadow-[0_0_15px_rgba(0,210,255,0.4)] transition-all">
+                                            <i class="fa-solid fa-robot mr-2"></i>Autopiloto
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: TRACKER -->
+                <div id="tab-tracker" class="tab-content hidden space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Historial de Aplicaciones y Seguimiento</h2>
+                        
+                        <div id="tracker-list" class="space-y-4">
+                            <!-- Dynamically loaded applied jobs -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: INTERVIEW PREP -->
+                <div id="tab-interview" class="tab-content hidden space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-3 gap-4">
+                            <h2 class="text-xl font-bold font-outfit text-white">Simulador de Entrevista Conductual STAR</h2>
+                            <div class="flex items-center gap-2">
+                                <label for="interview-track" class="text-xs text-textMuted font-bold">Track:</label>
+                                <select id="interview-track" onchange="renderInterviewQuestions()" class="bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                    <option value="sst">Seguridad y Salud (SST)</option>
+                                    <option value="analytics">People Analytics</option>
+                                    <option value="hr">HR Generalista / BP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="interview-questions" class="space-y-6">
+                            <!-- Rendered JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 8: BRECHAS -->
+                <div id="tab-coaching" class="tab-content hidden space-y-6">
+                    <div class="glass-panel p-6 space-y-6">
+                        <h2 class="text-xl font-bold font-outfit border-b border-white/5 pb-3">Brechas de Competencia & Plan de Estudio Curado</h2>
+                        
+                        <div class="p-4 bg-neonBlue/5 border border-neonBlue/15 rounded-xl text-sm leading-relaxed text-gray-300">
+                            <strong>Dirección Estratégica del Mentor:</strong>
+                            <p class="mt-2 text-xs text-textMuted">Tienes un excelente perfil combinado en SST y Gestión Humana. Tu brecha crítica reside en las herramientas técnicas para People Analytics y el conocimiento en base de datos. Enfócate a corto plazo en SQL y en pulir la ortografía de tus tecnologías para no ser penalizado en filtros ATS.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-bold text-white mb-3">Estudio del Skills Gap</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-black/30 p-4 border border-white/5 rounded-xl text-xs space-y-2">
+                                    <h4 class="text-neonBlue font-bold">SST / HSEQ</h4>
+                                    <p><strong>Estado:</strong> Bajo Gap</p>
+                                    <p class="text-textMuted">Perfil altamente competitivo en normatividad (Decreto 1072 / Res 0312) y Auditoría ISO 45001.</p>
+                                    <p class="text-neonBlue">Recomendado: Certificación NEBOSH a mediano plazo.</p>
+                                </div>
+                                <div class="bg-black/30 p-4 border border-white/5 rounded-xl text-xs space-y-2">
+                                    <h4 class="text-neonBlue font-bold">People Analytics</h4>
+                                    <p><strong>Estado:</strong> Medio-Alto Gap</p>
+                                    <p class="text-textMuted">Falta el manejo y estructuración de bases de datos relacionales (SQL). Corrección del error de escritura "Phyton".</p>
+                                    <p class="text-neonBlue">Recomendado: Curso de SQL para recursos humanos.</p>
+                                </div>
+                                <div class="bg-black/30 p-4 border border-white/5 rounded-xl text-xs space-y-2">
+                                    <h4 class="text-neonBlue font-bold">HRBP / Liderazgo</h4>
+                                    <p><strong>Estado:</strong> Bajo-Medio Gap</p>
+                                    <p class="text-textMuted">Excelente base en capacitación y Escuela de Líderes. Requiere incorporar metodologías ágiles de HR (Agile HR).</p>
+                                    <p class="text-neonBlue">Recomendado: SCRUM / Agile HR básico.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-white mb-3">Ruta de Formación Curada</h3>
+                            <div class="overflow-x-auto border border-white/5 rounded-xl bg-black/20">
+                                <table class="w-full text-left border-collapse text-xs text-gray-300">
+                                    <thead>
+                                        <tr class="bg-white/5 text-textMuted font-bold border-b border-white/5">
+                                            <th class="p-3">Curso / Tema</th>
+                                            <th class="p-3">Plataforma Sugerida</th>
+                                            <th class="p-3">Duración Est.</th>
+                                            <th class="p-3">Prioridad</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-white/5">
+                                        <tr>
+                                            <td class="p-3 font-semibold text-white">SQL para Recursos Humanos</td>
+                                            <td class="p-3">Coursera / Udemy</td>
+                                            <td class="p-3">25 Horas</td>
+                                            <td class="p-3"><span class="bg-red-500/20 text-red-400 px-2 py-0.5 rounded font-bold">ALTA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold text-white">Python Avanzado & Pandas para People Analytics</td>
+                                            <td class="p-3">DataCamp / Kaggle</td>
+                                            <td class="p-3">40 Horas</td>
+                                            <td class="p-3"><span class="bg-red-500/20 text-red-400 px-2 py-0.5 rounded font-bold">ALTA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold text-white">Gestión del Riesgo Psicosocial Avanzado</td>
+                                            <td class="p-3">Positiva Educa / Colpsic</td>
+                                            <td class="p-3">20 Horas</td>
+                                            <td class="p-3"><span class="bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded font-bold">MEDIA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold text-white">IA Aplicada al Reclutamiento & ATS</td>
+                                            <td class="p-3">Microsoft Learn</td>
+                                            <td class="p-3">10 Horas</td>
+                                            <td class="p-3"><span class="bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded font-bold">BAJA</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JS LOGIC -->
+    <script>
+        // Database
+        const jobs = [
+            {
+                "id": "JOB_001",
+                "title": "Coordinador de Seguridad y Salud en el Trabajo (SST)",
+                "company": "Constructora Bolívar",
+                "location": "Bogotá / Híbrido",
+                "salary": 4500000,
+                "modality": "Híbrido",
+                "language": "Español",
+                "description": "Buscamos un Coordinador de SST apasionado por la seguridad y la prevención de riesgos laborales. Responsable de implementar y auditar el Sistema de Gestión SG-SST de acuerdo con el Decreto 1072 y la Resolución 0312. Debe contar con posgrado en SST, licencia vigente, curso de 50 horas y certificación como auditor interno ISO 45001.",
+                "requirements": {
+                    "skills": ["SG-SST", "Resolución 0312", "Decreto 1072", "COPASST", "Auditoría ISO 45001"],
+                    "experience_years": 3,
+                    "education": "Especialización en SST",
+                    "languages": ["Español"]
+                },
+                "track": "SST",
+                "application_url": "https://www.linkedin.com/jobs/search/?keywords=Coordinador%20SST%20Constructora%20Bolivar",
+                "scores": { "skills": 95, "exp": 100, "edu": 100, "salary": 100, "modal": 90, "lang": 100, "total": 96, "tier": "Prioridad Máxima" }
+            },
+            {
+                "id": "JOB_002",
+                "title": "Analista Senior de People Analytics & BI",
+                "company": "Rappi",
+                "location": "Remoto (Colombia)",
+                "salary": 6500000,
+                "modality": "Remoto",
+                "language": "Inglés B2",
+                "description": "Estamos en búsqueda de un Analista de People Analytics para transformar los datos de recursos humanos en insights de negocio. Diseñarás tableros en Power BI para el análisis de nómina, rotación, costos de personal y desempeño laboral. Requisitos: manejo avanzado de Excel y Power BI. Deseable conocimiento en Python/R y SQL.",
+                "requirements": {
+                    "skills": ["Power BI", "Excel", "People Analytics", "Python", "SQL"],
+                    "experience_years": 3,
+                    "education": "Profesional",
+                    "languages": ["Inglés"]
+                },
+                "track": "People Analytics / BI",
+                "application_url": "https://www.getonboard.dev/jobs/people-analytics",
+                "scores": { "skills": 70, "exp": 100, "edu": 100, "salary": 100, "modal": 100, "lang": 95, "total": 88, "tier": "Muy Recomendada" }
+            },
+            {
+                "id": "JOB_003",
+                "title": "HR Business Partner (HRBP)",
+                "company": "Mercado Libre",
+                "location": "Medellín / Híbrido",
+                "salary": 7500000,
+                "modality": "Híbrido",
+                "language": "Inglés B2",
+                "description": "Buscamos un HRBP que actúe como socio estratégico para nuestras áreas operativas. Liderará planes de clima laboral, desarrollo de liderazgo (Escuela de Líderes), gestión del cambio y retención de talento. Perfil: Psicólogo con posgrado en Gestión Humana o afines, experiencia sólida en liderazgo y comunicación organizacional.",
+                "requirements": {
+                    "skills": ["Clima Laboral", "Liderazgo", "Cultura Organizacional", "Gestión del Cambio"],
+                    "experience_years": 4,
+                    "education": "Maestría en Gestión del Talento",
+                    "languages": ["Inglés"]
+                },
+                "track": "HR BP",
+                "application_url": "https://www.linkedin.com/jobs/search/?keywords=HRBP%20Mercado%20Libre",
+                "scores": { "skills": 95, "exp": 100, "edu": 100, "salary": 100, "modal": 90, "lang": 95, "total": 97, "tier": "Prioridad Máxima" }
+            },
+            {
+                "id": "JOB_004",
+                "title": "Jefe de Gestión Humana y SST",
+                "company": "Grupo Nutresa",
+                "location": "Medellín / Presencial",
+                "salary": 9000000,
+                "modality": "Presencial",
+                "language": "Español",
+                "description": "Liderar el departamento de Gestión Humana y SST a nivel de planta de producción. Responsable del cumplimiento del SG-SST (Dec 1072), programas de desarrollo organizacional, selección de personal de planta, auditorías normativas e indicadores de ausentismo y accidentalidad. Psicólogo con posgrado en SST y Gestión Humana.",
+                "requirements": {
+                    "skills": ["SG-SST", "Gestión del Desempeño", "Auditorías SST", "Selección"],
+                    "experience_years": 5,
+                    "education": "Especialización en SST",
+                    "languages": ["Español"]
+                },
+                "track": "Executive",
+                "application_url": "https://www.computrabajo.com.co/trabajos-de-jefe-de-gestion-humana",
+                "scores": { "skills": 90, "exp": 90, "edu": 100, "salary": 100, "modal": 70, "lang": 100, "total": 91, "tier": "Aplicación Inmediata" }
+            }
+        ];
+
+        let applications = [
+            {
+                "id": "APP_01",
+                "title": "Coordinador de Seguridad y Salud en el Trabajo (SST)",
+                "company": "Constructora Bolívar",
+                "applied_date": "2026-06-24",
+                "status": "En Proceso",
+                "notes": "CV adaptado enviado con enfoque en NTC ISO 45001 y Licencia SST vigente.",
+                "custom_cv_path": "optimized_cvs/CV_ConstructoraBolivar_SST.md",
+                "cover_letter_path": "cover_letters/Carta_ConstructoraBolivar.md"
+            }
+        ];
+
+        let selectedJob = null;
+
+        // Tab switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+
+        // Live Filters
+        const searchInput = document.getElementById('search-input');
+        const trackSst = document.getElementById('track-sst');
+        const trackAnalytics = document.getElementById('track-analytics');
+        const trackHr = document.getElementById('track-hr');
+        const trackExecutive = document.getElementById('track-executive');
+        const modalRemote = document.getElementById('modal-remote');
+        const modalHybrid = document.getElementById('modal-hybrid');
+        const modalOnsite = document.getElementById('modal-onsite');
+        const salarySlider = document.getElementById('salary-slider');
+        const salaryVal = document.getElementById('salary-val');
+
+        function filterJobs() {
+            const query = searchInput.value.toLowerCase();
+            const minSalValue = parseInt(salarySlider.value);
+            salaryVal.innerText = `$${minSalValue.toLocaleString('es-CO')} COP`;
+
+            const sstChecked = trackSst.checked;
+            const analyticsChecked = trackAnalytics.checked;
+            const hrChecked = trackHr.checked;
+            const execChecked = trackExecutive.checked;
+
+            const remoteChecked = modalRemote.checked;
+            const hybridChecked = modalHybrid.checked;
+            const onsiteChecked = modalOnsite.checked;
+
+            const filtered = jobs.filter(j => {
+                // 1. Salary check
+                if (j.salary < minSalValue) return false;
+
+                // 2. Modality check
+                if (j.modality === 'Remoto' && !remoteChecked) return false;
+                if (j.modality === 'Híbrido' && !hybridChecked) return false;
+                if (j.modality === 'Presencial' && !onsiteChecked) return false;
+
+                // 3. Track check
+                if (j.track === 'SST' && !sstChecked) return false;
+                if (j.track === 'People Analytics / BI' && !analyticsChecked) return false;
+                if (j.track === 'HR BP' && !hrChecked) return false;
+                if (j.track === 'Executive' && !execChecked) return false;
+
+                // 4. Search query
+                if (query) {
+                    const text = (j.title + " " + j.company + " " + j.description).toLowerCase();
+                    if (!text.includes(query)) return false;
+                }
+
+                return true;
+            });
+
+            renderJobsList(filtered);
+        }
+
+        // Event listeners for filters
+        [searchInput, salarySlider, trackSst, trackAnalytics, trackHr, trackExecutive, modalRemote, modalHybrid, modalOnsite].forEach(element => {
+            element.addEventListener('input', filterJobs);
+            element.addEventListener('change', filterJobs);
+        });
+
+        // Render jobs
+        function renderJobsList(jobsToRender) {
+            const listContainer = document.getElementById('jobs-list');
+            listContainer.innerHTML = '';
+
+            if (jobsToRender.length === 0) {
+                listContainer.innerHTML = '<div class="text-center py-10 text-textMuted text-xs">No se encontraron empleos con los filtros actuales.</div>';
+                return;
+            }
+
+            jobsToRender.forEach(j => {
+                let badgeColor = "bg-green-500/20 text-green-400 border border-green-500/30";
+                if (j.scores.total < 80) badgeColor = "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30";
+                if (j.scores.total < 60) badgeColor = "bg-red-500/20 text-red-400 border border-red-500/30";
+
+                const card = document.createElement('div');
+                card.className = "job-card cursor-pointer";
+                card.onclick = () => selectJob(j);
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-4">
+                        <div>
+                            <h4 class="text-white font-bold text-sm tracking-wide">${j.title}</h4>
+                            <p class="text-neonBlue text-xs font-semibold mt-0.5">${j.company}</p>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${badgeColor} shrink-0">${j.scores.tier} (${j.scores.total}%)</span>
+                    </div>
+                    <p class="text-textMuted text-xs mt-2"><i class="fa-solid fa-map-pin mr-1.5"></i>${j.location} | <i class="fa-solid fa-laptop mr-1.5"></i>${j.modality} | <i class="fa-solid fa-hand-holding-dollar mr-1.5"></i>$${j.salary.toLocaleString('es-CO')} COP</p>
+                    <p class="text-gray-300 text-xs mt-3 line-clamp-2">${j.description}</p>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // Select a job to inspect
+        function selectJob(job) {
+            selectedJob = job;
+            document.getElementById('no-job-selected').classList.add('hidden');
+            const det = document.getElementById('job-selected-details');
+            det.classList.remove('hidden');
+
+            document.getElementById('selected-job-title').innerText = job.title;
+            document.getElementById('selected-job-company').innerText = job.company;
+            document.getElementById('selected-job-score').innerText = `${job.scores.total}%`;
+
+            // Progress bar and score text
+            const keys = ['skills', 'exp', 'edu', 'salary', 'modal', 'lang'];
+            keys.forEach(k => {
+                document.getElementById(`score-${k}`).innerText = `${job.scores[k]}%`;
+                document.getElementById(`bar-${k}`).style.width = `${job.scores[k]}%`;
+            });
+
+            // Action URLs
+            document.getElementById('btn-web-apply').href = job.application_url;
+            
+            // Autopilot application binding
+            document.getElementById('btn-auto-apply').onclick = () => runAutopilotApply(job);
+        }
+
+        // Run Autopilot simulation
+        function runAutopilotApply(job) {
+            alert(`🚀 AUTOPILOT DISPATCHED!\n\n1. Adaptando currículum para ${job.company}...\n2. Insertando logros cuantificados (metodología STAR)...\n3. Redactando carta de presentación personalizada...\n4. Guardado en carpeta /output/\n5. Postulación registrada en pestaña Seguimiento.`);
+            
+            // Append application
+            const today = new Date().toISOString().split('T')[0];
+            const newApp = {
+                "id": "APP_" + Date.now(),
+                "title": job.title,
+                "company": job.company,
+                "applied_date": today,
+                "status": "Enviado",
+                "notes": `Postulación automática autónoma en el track: ${job.track.toUpperCase()}.`,
+                "custom_cv_path": `optimized_cvs/CV_custom_${job.company.replace(/\s+/g, '')}.md`,
+                "cover_letter_path": `cover_letters/Letter_custom_${job.company.replace(/\s+/g, '')}.md`
+            };
+            applications.push(newApp);
+            renderTrackerList();
+            switchTab('tab-tracker');
+        }
+
+        // Render tracker list
+        function renderTrackerList() {
+            const trackerContainer = document.getElementById('tracker-list');
+            trackerContainer.innerHTML = '';
+
+            applications.forEach(app => {
+                const card = document.createElement('div');
+                card.className = "bg-white/5 border border-white/5 rounded-xl p-5 space-y-3";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-white font-bold text-sm">${app.title}</h4>
+                        <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/30 px-2 py-0.5 rounded font-bold uppercase">${app.status}</span>
+                    </div>
+                    <p class="text-neonBlue text-xs font-semibold">${app.company}</p>
+                    <p class="text-textMuted text-xs"><i class="fa-solid fa-calendar mr-1.5"></i>Aplicado el: ${app.applied_date}</p>
+                    
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-lg text-[10px] font-mono space-y-1 text-gray-300">
+                        <p><strong>CV:</strong> ${app.custom_cv_path}</p>
+                        <p><strong>Carta:</strong> ${app.cover_letter_path}</p>
+                    </div>
+                    <p class="text-gray-300 text-xs font-light">📝 <strong>Notas de seguimiento:</strong> ${app.notes}</p>
+                `;
+                trackerContainer.appendChild(card);
+            });
+        }
+
+        // CV track options
+        const cvTemplates = {
+            sst: `# FABIÁN LEONARDO CELY CELY
+**Especialista en Seguridad y Salud en el Trabajo (SST) & Psicólogo Organizacional**
+Contacto: +57 311-334-0900 | fabian.cely0724@gmail.com | www.linkedin.com/in/fabianleonardocely0724
+
+## PERFIL PROFESIONAL
+Especialista en SST y Psicólogo Organizacional con amplia experiencia en la estructuración, auditoría e implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) bajo el Decreto 1072 y la Resolución 0312. Certificado como Auditor Interno ISO 45001 por ICONTEC. Experto en el diagnóstico de factores de Riesgo Psicosocial, bienestar laboral y diseño de planes de prevención de accidentalidad.
+
+## EXPERIENCIA LABORAL
+### Analista - VAFI | Universidad Pedagógica y Tecnológica de Colombia
+- Diseño y ejecución de auditorías internas del SG-SST alineadas con la norma ISO 45001.
+- Estructuración de indicadores de ausentismo y costos de incapacidad en Power BI.
+
+### Psicólogo Desarrollo Humano | EMTELCO CX & BPO
+- Escuela de Líderes: Creador de 17 cursos virtuales capacitando a 480 supervisores de operación nacional, logrando reducir la rotación y movilizar el Clima Organizacional.`,
+            analytics: `# FABIÁN LEONARDO CELY CELY
+**People Analytics Specialist & Business Analyst (HR)**
+Contacto: +57 311-334-0900 | fabian.cely0724@gmail.com | www.linkedin.com/in/fabianleonardocely0724
+
+## PERFIL PROFESIONAL
+Magíster en Gestión Sostenible del Talento Humano y Psicólogo con enfoque analítico en People Analytics y Business Intelligence. Especialista en recopilar, modelar y analizar datos financieros de personal utilizando Python, Power BI y Excel Avanzado.
+
+## EXPERIENCIA LABORAL
+### Analista - VAFI | Universidad Pedagógica y Tecnológica de Colombia
+- **STAR Logro**: Diseñé e implementé tableros interactivos en Power BI y scripts de análisis exploratorio, reduciendo el tiempo de generación de informes de costos y nómina en un 40%.
+- Modelado financiero de tasas de absorción y presupuestos anuales de talento humano.`,
+            executive: `# FABIÁN LEONARDO CELY CELY
+**Jefe de Gestión Humana y SST / Coordinador de Desarrollo Organizacional**
+Contacto: +57 311-334-0900 | fabian.cely0724@gmail.com | www.linkedin.com/in/fabianleonardocely0724
+
+## PERFIL PROFESIONAL
+Magíster en Gestión Sostenible del Talento Humano, Especialista en SST y Psicólogo Organizacional con más de 4 años de trayectoria impulsando la transformación cultural y de liderazgo en el sector público y privado.
+
+## EXPERIENCIA LABORAL
+### Analista - VAFI | Universidad Pedagógica y Tecnológica de Colombia
+- Soporte estratégico a la alta gerencia (Vicerrectoría) para la planeación del presupuesto del talento y optimización de nómina.
+
+### Psicólogo Desarrollo Humano | EMTELCO CX & BPO
+- Diseño e implementación virtual de la 1° y 2° cohorte de la Escuela de Líderes Emtelco, formando y graduando a 480 mandos medios.`
+        };
+
+        function renderOptimizedCV() {
+            const track = document.getElementById('cv-track-select').value;
+            document.getElementById('cv-preview-content').innerText = cvTemplates[track];
+        }
+
+        function downloadCV() {
+            const track = document.getElementById('cv-track-select').value;
+            const content = cvTemplates[track];
+            const blob = new Blob([content], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `CV_FabianCely_Optimized_${track}.md`;
+            a.click();
+        }
+
+        // Interview simulator
+        const interviewQs = {
+            sst: [
+                {
+                    id: "Q_SST_01",
+                    question: "¿Cómo estructuraría usted la transición de los estándares mínimos de la Resolución 0312 para una empresa de construcción de alto riesgo?",
+                    intent: "Conocimiento normativo, plan de trabajo anual.",
+                    tip: "Mencione el Decreto 1072, las auditorías ISO 45001 y cómo clasifica según cantidad de trabajadores."
+                },
+                {
+                    id: "Q_SST_02",
+                    question: "Describa una situación en la que tuvo que investigar un accidente laboral de alta complejidad. ¿Qué método usó?",
+                    intent: "Competencias de investigación práctica.",
+                    tip: "Usa el método STAR. Explica la Situación, tu Acción (árbol de causas / 5 porqués) y el Resultado."
+                }
+            ],
+            analytics: [
+                {
+                    id: "Q_ANA_01",
+                    question: "¿Cómo diseñaría usted un dashboard en Power BI para el análisis de costos de nómina y ausentismo de personal?",
+                    intent: "Capacidad técnica de modelado y análisis financiero.",
+                    tip: "Detalla el modelado de datos (tabla hechos de nómina y dimensiones de personal) y la automatización de procesos."
+                },
+                {
+                    id: "Q_ANA_02",
+                    question: "En su CV menciona que optimizó los reportes financieros en la UPTC. ¿Cuál fue el impacto exacto?",
+                    intent: "Validación de logros medibles.",
+                    tip: "Mencione la reducción de tiempos del 40% mediante la estructuración de visualizaciones de datos."
+                }
+            ],
+            hr: [
+                {
+                    id: "Q_HR_01",
+                    question: "En Emtelco creó la Escuela de Líderes capacitando a 480 personas. ¿Cómo gestionó la resistencia al cambio de los supervisores operativos?",
+                    intent: "Gestión del cambio, liderazgo y negociación.",
+                    tip: "Explique cómo vinculó los cursos con metas de productividad operativa."
+                }
+            ]
+        };
+
+        function renderInterviewQuestions() {
+            const track = document.getElementById('interview-track').value;
+            const container = document.getElementById('interview-questions');
+            container.innerHTML = '';
+
+            interviewQs[track].forEach(q => {
+                const card = document.createElement('div');
+                card.className = "bg-white/5 border border-white/5 rounded-xl p-5 space-y-4";
+                card.innerHTML = `
+                    <div>
+                        <h4 class="text-white font-bold text-sm">${q.question}</h4>
+                        <p class="text-textMuted text-[10px] mt-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Intención: ${q.intent}</p>
+                    </div>
+                    <textarea id="ans_field_${q.id}" placeholder="Escribe tu respuesta aplicando el modelo STAR (Contexto, Acción tomada, Resultados medibles)..." class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-xs text-white focus:outline-none focus:border-neonBlue h-28 custom-scrollbar"></textarea>
+                    
+                    <div class="flex justify-between items-center">
+                        <button onclick="evaluateInterview('${q.id}', '${q.tip}')" class="bg-neonBlue/10 hover:bg-neonBlue/20 text-neonBlue border border-neonBlue/30 font-semibold text-xs px-4 py-2 rounded-lg transition-all">
+                            Evaluar Respuesta
+                        </button>
+                        <span id="score_badge_${q.id}" class="hidden text-xs px-2.5 py-0.5 rounded-full font-bold"></span>
+                    </div>
+                    <div id="feedback_box_${q.id}" class="hidden text-xs leading-relaxed p-3 rounded-lg"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function evaluateInterview(qid, tip) {
+            const text = document.getElementById(`ans_field_${qid}`).value;
+            const scoreBadge = document.getElementById(`score_badge_${qid}`);
+            const feedbackBox = document.getElementById(`feedback_box_${qid}`);
+
+            if (!text.trim()) {
+                alert("Por favor escribe tu respuesta antes de evaluar.");
+                return;
+            }
+
+            const wordCount = text.trim().split(/\s+/).length;
+            const textLower = text.toLowerCase();
+
+            let score = 50;
+            let feedback = "";
+            let starMatches = 0;
+
+            // Check keywords
+            const hasSituation = ["situación", "cuando", "estaba", "empresa", "contexto", "caso"].some(w => textLower.includes(w));
+            const hasAction = ["acción", "hice", "diseñé", "lideré", "lideró", "implementé", "apliqué"].some(w => textLower.includes(w));
+            const hasResult = ["resultado", "logré", "redujo", "graduó", "%", "porcentaje", "ahorro"].some(w => textLower.includes(w));
+
+            if (hasSituation) starMatches++;
+            if (hasAction) starMatches++;
+            if (hasResult) starMatches++;
+
+            if (wordCount < 20) {
+                score = 40;
+                feedback = "Tu respuesta es muy concisa. Para responder exitosamente a reclutadores ejecutivos, desarrolla tu narrativa describiendo la Situación inicial, la Acción que lideraste, y el Resultado concreto.";
+            } else if (starMatches === 3) {
+                score = 95;
+                feedback = "🚀 **¡Excelente estructura STAR!** Contextualizaste la situación, describiste tus aportes directos y cerraste con un logro cuantificable e impacto de negocio. Muy profesional.";
+            } else if (starMatches === 2) {
+                score = 75;
+                feedback = "👍 **Buena respuesta.** Sin embargo, falta profundizar en uno de los pilares de la metodología. Asegúrate de incluir números (ej. porcentajes, cantidad de personas) o detallar más las acciones que realizaste.";
+            } else {
+                score = 60;
+                feedback = "⚠️ **Respuesta muy conceptual.** Se percibe como teórica. En una entrevista por competencias, es fundamental que cuentes una historia real en primera persona.";
+            }
+
+            // Render
+            scoreBadge.innerText = `Puntaje: ${score}/100`;
+            scoreBadge.classList.remove('hidden', 'bg-red-500/20', 'text-red-400', 'bg-yellow-500/20', 'text-yellow-400', 'bg-green-500/20', 'text-green-400');
+            
+            if (score >= 90) {
+                scoreBadge.classList.add('bg-green-500/20', 'text-green-400');
+                feedbackBox.className = "text-xs leading-relaxed p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-300";
+            } else if (score >= 70) {
+                scoreBadge.classList.add('bg-yellow-500/20', 'text-yellow-400');
+                feedbackBox.className = "text-xs leading-relaxed p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-300";
+            } else {
+                scoreBadge.classList.add('bg-red-500/20', 'text-red-400');
+                feedbackBox.className = "text-xs leading-relaxed p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-300";
+            }
+
+            feedbackBox.innerHTML = `${feedback}<br><br>💡 **Sugerencia de pauta:** ${tip}`;
+            feedbackBox.classList.remove('hidden');
+        }
+
+        // Merging scraper simulated loading
+        function triggerScraper() {
+            alert("Llamando a indexación remota... Leyendo base de datos...");
+            filterJobs();
+        }
+
+        // Document Ready Init
+        window.onload = function() {
+            filterJobs();
+            renderTrackerList();
+            renderOptimizedCV();
+            renderInterviewQuestions();
+        }
+    </script>
+</body>
+</html>
